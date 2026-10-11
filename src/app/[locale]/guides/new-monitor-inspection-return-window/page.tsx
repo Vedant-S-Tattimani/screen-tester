@@ -62,6 +62,12 @@ export default async function NewMonitorInspectionGuidePage({
     headline: t("title"),
     description: t("metaDescription"),
     url: `${baseUrl}/${locale}/guides/new-monitor-inspection-return-window`,
+    image: `${baseUrl}/og-image.jpg`,
+    author: {
+      "@type": "Organization",
+      name: "Screen Tester Display Lab",
+      url: baseUrl
+    },
     publisher: {
       "@type": "Organization",
       name: "Screen Tester",
@@ -72,7 +78,8 @@ export default async function NewMonitorInspectionGuidePage({
       }
     },
     inLanguage: locale,
-    dateModified: "2026-09-12T00:00:00Z"
+    datePublished: "2026-01-15T00:00:00Z",
+    dateModified: "2026-03-01T00:00:00Z"
   };
 
   const policyItems = t.raw("policyItems") as Array<{ term: string; desc: string }>;

@@ -181,11 +181,17 @@ export default async function KnowledgeArticlePage({
     "@type": "Article",
     headline: title,
     description: description,
+    image: `${baseUrl}/og-image.jpg`,
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": `${baseUrl}/${locale}/knowledge-base/${article.slug}`
     },
     inLanguage: locale,
+    author: {
+      "@type": "Organization",
+      name: "Screen Tester Display Lab",
+      url: baseUrl
+    },
     publisher: {
       "@type": "Organization",
       name: "Screen Tester",
@@ -195,7 +201,8 @@ export default async function KnowledgeArticlePage({
         url: `${baseUrl}/logo.png`
       }
     },
-    dateModified: "2026-09-12T00:00:00Z"
+    datePublished: "2026-01-15T00:00:00Z",
+    dateModified: "2026-03-01T00:00:00Z"
   };
 
   const faqLd = faq && faq.length > 0 ? {

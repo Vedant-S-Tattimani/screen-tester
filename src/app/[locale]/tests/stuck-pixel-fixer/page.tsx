@@ -13,7 +13,21 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "StuckPixelFixerTest" });
-  return generateSeoMetadata("/tests/stuck-pixel-fixer", t("metaTitle"), t("metaDescription"), locale);
+  return generateSeoMetadata(
+    "/tests/stuck-pixel-fixer",
+    t("metaTitle"),
+    t("metaDescription"),
+    locale,
+    [
+      "stuck pixel fixer",
+      "fix stuck pixel",
+      "screen pixel repair",
+      "stuck pixel reviver",
+      "dead pixel fix",
+      "unstick pixel online",
+      "screen flasher"
+    ]
+  );
 }
 
 export default async function StuckPixelFixerPage({

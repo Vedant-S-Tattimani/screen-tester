@@ -13,7 +13,22 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "TestPages.dead-pixel-test" });
-  return generateSeoMetadata("/tests/dead-pixel-test", t("metaTitle"), t("metaDescription"), locale);
+  return generateSeoMetadata(
+    "/tests/dead-pixel-test",
+    t("metaTitle"),
+    t("metaDescription"),
+    locale,
+    [
+      "dead pixel test",
+      "dead pixel check",
+      "test screen for dead pixels",
+      "stuck pixel test",
+      "check monitor pixels",
+      "dead pixel test online",
+      "screen pixel test",
+      "monitor test"
+    ]
+  );
 }
 
 const COLORS = [

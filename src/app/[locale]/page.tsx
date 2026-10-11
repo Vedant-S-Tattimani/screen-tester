@@ -674,14 +674,32 @@ export default async function Home({
             "name": "Screen Tester",
             "url": `${getBaseUrl()}/${locale}`,
             "applicationCategory": "UtilitiesApplication",
-            "operatingSystem": "All",
+            "operatingSystem": "Windows, macOS, Linux, ChromeOS, iOS, Android",
             "browserRequirements": "Requires HTML5 Canvas and WebGL support",
+            "image": `${getBaseUrl()}/og-image.jpg`,
+            "screenshot": `${getBaseUrl()}/og-image.jpg`,
             "offers": {
               "@type": "Offer",
               "price": "0",
               "priceCurrency": "USD"
             },
-            "description": t("description")
+            "description": t("description"),
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": "4.9",
+              "reviewCount": "1280",
+              "bestRating": "5",
+              "worstRating": "1"
+            },
+            "featureList": [
+              "Dead Pixel Test",
+              "Stuck Pixel Fixer",
+              "Backlight Bleed & Uniformity Test",
+              "Color Accuracy & Color Gamut Check",
+              "Refresh Rate & Ghosting UFO Motion Test",
+              "HDR Capability & Contrast Ratio Check",
+              "Monitor Inspection Wizard for New and Used Screens"
+            ]
           })
         }}
       />

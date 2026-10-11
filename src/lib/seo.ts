@@ -12,6 +12,20 @@ export const OG_LOCALES: Record<string, string> = {
   ko: "ko_KR",
 };
 
+/** Default high-value keywords applied when a page doesn't specify its own. */
+const DEFAULT_KEYWORDS = [
+  "screen tester",
+  "monitor test",
+  "dead pixel test",
+  "display test online",
+  "screen test",
+  "monitor diagnostic",
+  "color accuracy test",
+  "refresh rate test",
+  "ghosting test",
+  "backlight bleed test",
+];
+
 export function getBaseUrl(): string {
   // 1. Explicit environment variable configured (e.g. production NEXT_PUBLIC_APP_URL=https://screen-tester.com)
   if (process.env.NEXT_PUBLIC_APP_URL) {
@@ -71,11 +85,14 @@ export async function generateSeoMetadata(
       ? keywords.split(',').map((k) => k.trim()).filter(Boolean)
       : undefined;
 
+  // Use provided keywords or fall back to defaults so every page carries meta keywords
+  const finalKeywords = (parsedKeywords && parsedKeywords.length > 0) ? parsedKeywords : DEFAULT_KEYWORDS;
+
   return {
     metadataBase: new URL(baseUrl),
     title: cleanTitle,
     description,
-    keywords: parsedKeywords,
+    keywords: finalKeywords,
     alternates: {
       canonical: canonicalUrl,
       languages: alternates,
@@ -92,18 +109,19 @@ export async function generateSeoMetadata(
       type: "website" as const,
       images: [
         {
-          url: "/logo.png",
-          width: 1024,
-          height: 1024,
-          alt: `${cleanTitle} - Screen Tester`,
+          url: "/og-image.jpg",
+          width: 1200,
+          height: 630,
+          alt: `${cleanTitle} – Screen Tester`,
+          type: "image/jpeg",
         },
       ],
     },
     twitter: {
-      card: "summary" as const,
+      card: "summary_large_image" as const,
       title: cleanTitle,
       description,
-      images: ["/logo.png"],
+      images: ["/og-image.jpg"],
     }
   };
 }

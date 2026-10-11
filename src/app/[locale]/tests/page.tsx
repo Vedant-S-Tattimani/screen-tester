@@ -10,7 +10,21 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: "Home" });
   const tLib = await getTranslations({ locale, namespace: "TestLibrary" });
   
-  return generateSeoMetadata("/tests", t("browseTests"), tLib("subtitle"), locale);
+  return generateSeoMetadata(
+    "/tests",
+    t("browseTests"),
+    tLib("subtitle"),
+    locale,
+    [
+      "all screen tests",
+      "monitor test library",
+      "display diagnostic tools",
+      "screen tester tests",
+      "monitor test online",
+      "screen test suite",
+      "online display tests"
+    ]
+  );
 }
 
 export default async function TestsPage({ params }: { params: Promise<{ locale: string }> }) {

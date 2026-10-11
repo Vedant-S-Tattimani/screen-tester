@@ -3,12 +3,20 @@ import { Metadata } from "next";
 import { FaqClient } from "./FaqClient";
 import { Link } from "@/i18n/routing";
 import { ArrowRight, HelpCircle } from "lucide-react";
-import { generateSeoMetadata } from "@/lib/seo";
+import { generateSeoMetadata, getBaseUrl } from "@/lib/seo";
+
+const FAQ_KEYS = ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8"] as const;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Faq" });
-  return generateSeoMetadata("/faq", t("metaTitle"), t("metaDescription"), locale);
+  return generateSeoMetadata("/faq", t("metaTitle"), t("metaDescription"), locale, [
+    "screen tester faq",
+    "dead pixel test questions",
+    "monitor test help",
+    "display test frequently asked questions",
+    "screen test support",
+  ]);
 }
 
 export default async function FaqPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -16,8 +24,27 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: st
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "Faq" });
 
+  // Build FAQPage JSON-LD for rich results
+  const faqStructuredData = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": FAQ_KEYS.map((key) => ({
+      "@type": "Question",
+      "name": t(`items.${key}.question`),
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": t(`items.${key}.answer`),
+      },
+    })),
+  };
+
   return (
     <div className="flex-1 bg-white text-gray-950">
+      {/* FAQPage structured data for rich results */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }}
+      />
       <div className="max-w-[900px] mx-auto py-16 sm:py-20 px-6 sm:px-10">
         
         {/* Header */}
@@ -52,3 +79,4 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: st
     </div>
   );
 }
+

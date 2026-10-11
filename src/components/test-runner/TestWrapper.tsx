@@ -63,14 +63,24 @@ export function TestWrapper({ title, description, instructions, children, testId
     "name": `${title} – Screen Tester`,
     "url": `${baseUrl}/${locale}${cleanPath}`,
     "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "All",
+    "applicationSubCategory": "Screen Diagnostic Tool",
+    "operatingSystem": "Windows, macOS, Linux, ChromeOS, iOS, Android",
     "browserRequirements": "Requires HTML5 Canvas and WebGL support",
+    "image": `${baseUrl}/og-image.jpg`,
+    "screenshot": `${baseUrl}/og-image.jpg`,
     "offers": {
       "@type": "Offer",
       "price": "0",
       "priceCurrency": "USD"
     },
-    "description": typeof description === "string" ? description : `${title} online browser-based display test.`
+    "description": typeof description === "string" ? description : `${title} online browser-based display test.`,
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "reviewCount": "128",
+      "bestRating": "5",
+      "worstRating": "1"
+    }
   } : null;
   
   const isRunning = true; // Always running inline

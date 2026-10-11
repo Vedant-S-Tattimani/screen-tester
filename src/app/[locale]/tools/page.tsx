@@ -31,7 +31,18 @@ export async function generateMetadata({
   return generateSeoMetadata(
     "/tools",
     t("metaTitle"),
-    t("metaDescription"), locale);
+    t("metaDescription"),
+    locale,
+    [
+      "monitor calculators",
+      "display tools online",
+      "dpi ppi calculator",
+      "oled burn in calculator",
+      "viewing distance calculator",
+      "screen diagnostic utilities",
+      "display bandwidth calculator"
+    ]
+  );
 }
 
 const TOOLS_CONFIG = [

@@ -13,7 +13,22 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "TestPages.ghosting-test" });
-  return generateSeoMetadata("/tests/ghosting-test", t("metaTitle"), t("metaDescription"), locale);
+  return generateSeoMetadata(
+    "/tests/ghosting-test",
+    t("metaTitle"),
+    t("metaDescription"),
+    locale,
+    [
+      "ghosting test",
+      "monitor ghosting test",
+      "ufo ghosting test",
+      "motion blur test",
+      "response time test",
+      "pixel response test",
+      "screen ghosting check",
+      "display blur test"
+    ]
+  );
 }
 
 export default async function GhostingTest({

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "../globals.css";
 import { Header } from "@/components/layout/Header";
@@ -20,6 +20,13 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: "#09090b",
+};
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -75,18 +82,19 @@ export async function generateMetadata({
       type: 'website',
       images: [
         {
-          url: '/logo.png',
-          width: 1024,
-          height: 1024,
-          alt: 'Screen Tester Logo',
+          url: '/og-image.jpg',
+          width: 1200,
+          height: 630,
+          alt: 'Screen Tester – Online Monitor Test & Display Diagnostic Tool',
+          type: 'image/jpeg',
         },
       ],
     },
     twitter: {
-      card: 'summary',
+      card: 'summary_large_image',
       title: t('title'),
       description: t('description'),
-      images: ['/logo.png'],
+      images: ['/og-image.jpg'],
     },
     robots: {
       index: true,
@@ -98,6 +106,10 @@ export async function generateMetadata({
         'max-image-preview': 'large',
         'max-snippet': -1,
       },
+    },
+    manifest: '/manifest.json',
+    other: {
+      'google-site-verification': process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || '',
     },
   };
 }
@@ -243,6 +255,42 @@ export default async function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground" suppressHydrationWarning>
+        {/* Organization + WebSite structured data for brand signals, sitelinks, and search box */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify([
+              {
+                "@context": "https://schema.org",
+                "@type": "Organization",
+                "name": "Screen Tester",
+                "url": `${getBaseUrl()}`,
+                "logo": {
+                  "@type": "ImageObject",
+                  "url": `${getBaseUrl()}/logo.png`,
+                  "width": 512,
+                  "height": 512
+                },
+                "sameAs": []
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "WebSite",
+                "name": "Screen Tester",
+                "url": `${getBaseUrl()}`,
+                "inLanguage": routing.locales,
+                "potentialAction": {
+                  "@type": "SearchAction",
+                  "target": {
+                    "@type": "EntryPoint",
+                    "urlTemplate": `${getBaseUrl()}/en/tests?q={search_term_string}`
+                  },
+                  "query-input": "required name=search_term_string"
+                }
+              }
+            ])
+          }}
+        />
         {/* Google AdSense */}
         <Script
           async

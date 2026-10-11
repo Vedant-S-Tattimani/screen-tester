@@ -13,7 +13,22 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "TestPages.backlight-bleed-test" });
-  return generateSeoMetadata("/tests/backlight-bleed-test", t("metaTitle"), t("metaDescription"), locale);
+  return generateSeoMetadata(
+    "/tests/backlight-bleed-test",
+    t("metaTitle"),
+    t("metaDescription"),
+    locale,
+    [
+      "backlight bleed test",
+      "backlight bleed check",
+      "ips glow test",
+      "monitor backlight bleeding",
+      "screen bleeding test",
+      "black screen test",
+      "clouding test",
+      "monitor uniformity test"
+    ]
+  );
 }
 
 export default async function BacklightBleedTest({

@@ -13,7 +13,22 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "TestPages.refresh-rate-test" });
-  return generateSeoMetadata("/tests/refresh-rate-test", t("metaTitle"), t("metaDescription"), locale);
+  return generateSeoMetadata(
+    "/tests/refresh-rate-test",
+    t("metaTitle"),
+    t("metaDescription"),
+    locale,
+    [
+      "refresh rate test",
+      "hz test",
+      "screen refresh rate check",
+      "144hz test",
+      "240hz test",
+      "monitor hz test",
+      "fps tester",
+      "display refresh rate online"
+    ]
+  );
 }
 
 export default async function RefreshRateTest({

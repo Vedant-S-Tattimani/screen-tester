@@ -7,8 +7,20 @@ import { generateSeoMetadata } from "@/lib/seo";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Inspection.hub" });
-return generateSeoMetadata("/monitor-inspection", t("metaTitle"), t("metaDescription"), locale);
-
+  return generateSeoMetadata(
+    "/monitor-inspection",
+    t("metaTitle"),
+    t("metaDescription"),
+    locale,
+    [
+      "monitor inspection checklist",
+      "new monitor test checklist",
+      "used monitor check",
+      "screen inspection guide",
+      "monitor return window test",
+      "display quality audit"
+    ]
+  );
 }
 
 export default async function MonitorInspectionPage({ params }: { params: Promise<{ locale: string }> }) {

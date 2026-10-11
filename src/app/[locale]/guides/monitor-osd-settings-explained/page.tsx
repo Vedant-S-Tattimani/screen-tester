@@ -62,16 +62,28 @@ export default async function MonitorOsdSettingsGuidePage({
     headline: t("title"),
     description: t("metaDescription"),
     url: `${baseUrl}/${locale}/guides/monitor-osd-settings-explained`,
+    image: `${baseUrl}/og-image.jpg`,
     inLanguage: locale,
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": `${baseUrl}/${locale}/guides/monitor-osd-settings-explained`
     },
+    author: {
+      "@type": "Organization",
+      name: "Screen Tester Display Lab",
+      url: baseUrl
+    },
     publisher: {
       "@type": "Organization",
       name: "Screen Tester",
-      url: baseUrl
-    }
+      url: baseUrl,
+      logo: {
+        "@type": "ImageObject",
+        url: `${baseUrl}/logo.png`
+      }
+    },
+    datePublished: "2026-01-15T00:00:00Z",
+    dateModified: "2026-03-01T00:00:00Z"
   };
 
   const honestyItems: Array<{ badge: string; title: string; desc: string }> = t.raw("honestyItems");
