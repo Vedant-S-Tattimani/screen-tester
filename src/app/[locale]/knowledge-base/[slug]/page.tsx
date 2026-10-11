@@ -181,7 +181,7 @@ export default async function KnowledgeArticlePage({
     "@type": "Article",
     headline: title,
     description: description,
-    image: `${baseUrl}/og-image.jpg`,
+    image: `${baseUrl}/logo.png`,
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": `${baseUrl}/${locale}/knowledge-base/${article.slug}`

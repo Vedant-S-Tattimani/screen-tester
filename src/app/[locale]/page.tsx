@@ -676,8 +676,8 @@ export default async function Home({
             "applicationCategory": "UtilitiesApplication",
             "operatingSystem": "Windows, macOS, Linux, ChromeOS, iOS, Android",
             "browserRequirements": "Requires HTML5 Canvas and WebGL support",
-            "image": `${getBaseUrl()}/og-image.jpg`,
-            "screenshot": `${getBaseUrl()}/og-image.jpg`,
+            "image": `${getBaseUrl()}/logo.png`,
+            "screenshot": `${getBaseUrl()}/logo.png`,
             "offers": {
               "@type": "Offer",
               "price": "0",

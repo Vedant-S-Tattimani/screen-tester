@@ -66,8 +66,8 @@ export function TestWrapper({ title, description, instructions, children, testId
     "applicationSubCategory": "Screen Diagnostic Tool",
     "operatingSystem": "Windows, macOS, Linux, ChromeOS, iOS, Android",
     "browserRequirements": "Requires HTML5 Canvas and WebGL support",
-    "image": `${baseUrl}/og-image.jpg`,
-    "screenshot": `${baseUrl}/og-image.jpg`,
+    "image": `${baseUrl}/logo.png`,
+    "screenshot": `${baseUrl}/logo.png`,
     "offers": {
       "@type": "Offer",
       "price": "0",

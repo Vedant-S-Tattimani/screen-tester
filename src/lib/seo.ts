@@ -109,11 +109,10 @@ export async function generateSeoMetadata(
       type: "website" as const,
       images: [
         {
-          url: "/og-image.jpg",
-          width: 1200,
-          height: 630,
+          url: "/logo.png",
+          width: 1024,
+          height: 1024,
           alt: `${cleanTitle} – Screen Tester`,
-          type: "image/jpeg",
         },
       ],
     },
@@ -121,7 +120,7 @@ export async function generateSeoMetadata(
       card: "summary_large_image" as const,
       title: cleanTitle,
       description,
-      images: ["/og-image.jpg"],
+      images: ["/logo.png"],
     }
   };
 }

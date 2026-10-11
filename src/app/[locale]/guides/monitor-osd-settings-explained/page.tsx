@@ -62,7 +62,7 @@ export default async function MonitorOsdSettingsGuidePage({
     headline: t("title"),
     description: t("metaDescription"),
     url: `${baseUrl}/${locale}/guides/monitor-osd-settings-explained`,
-    image: `${baseUrl}/og-image.jpg`,
+    image: `${baseUrl}/logo.png`,
     inLanguage: locale,
     mainEntityOfPage: {
       "@type": "WebPage",

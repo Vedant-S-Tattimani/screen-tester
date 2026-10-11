@@ -58,7 +58,7 @@ export default async function UsedMonitorChecklistGuidePage({
     headline: t("title"),
     description: t("metaDescription"),
     url: `${baseUrl}/${locale}/guides/used-monitor-inspection-checklist`,
-    image: `${baseUrl}/og-image.jpg`,
+    image: `${baseUrl}/logo.png`,
     author: {
       "@type": "Organization",
       name: "Screen Tester Display Lab",

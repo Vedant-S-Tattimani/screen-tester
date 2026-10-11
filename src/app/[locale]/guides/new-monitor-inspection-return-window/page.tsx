@@ -62,7 +62,7 @@ export default async function NewMonitorInspectionGuidePage({
     headline: t("title"),
     description: t("metaDescription"),
     url: `${baseUrl}/${locale}/guides/new-monitor-inspection-return-window`,
-    image: `${baseUrl}/og-image.jpg`,
+    image: `${baseUrl}/logo.png`,
     author: {
       "@type": "Organization",
       name: "Screen Tester Display Lab",

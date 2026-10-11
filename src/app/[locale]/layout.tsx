@@ -82,11 +82,10 @@ export async function generateMetadata({
       type: 'website',
       images: [
         {
-          url: '/og-image.jpg',
-          width: 1200,
-          height: 630,
+          url: '/logo.png',
+          width: 1024,
+          height: 1024,
           alt: 'Screen Tester – Online Monitor Test & Display Diagnostic Tool',
-          type: 'image/jpeg',
         },
       ],
     },
@@ -94,7 +93,7 @@ export async function generateMetadata({
       card: 'summary_large_image',
       title: t('title'),
       description: t('description'),
-      images: ['/og-image.jpg'],
+      images: ['/logo.png'],
     },
     robots: {
       index: true,

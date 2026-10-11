@@ -59,7 +59,7 @@ export default async function DisplayPortVsHdmiGuidePage({
     headline: t("title"),
     description: t("metaDescription"),
     url: `${baseUrl}/${locale}/guides/displayport-vs-hdmi-bandwidth-chroma`,
-    image: `${baseUrl}/og-image.jpg`,
+    image: `${baseUrl}/logo.png`,
     inLanguage: locale,
     mainEntityOfPage: {
       "@type": "WebPage",
