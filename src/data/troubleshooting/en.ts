@@ -270,7 +270,7 @@ export const EN_TROUBLESHOOTING_TOPICS: TroubleshootingTopic[] = [
         { label: "Stuck Pixel Test", testId: "stuck-pixel-test", testPath: "/tests/stuck-pixel-test" },
         { label: "Stuck Pixel Fixer", testId: "stuck-pixel-fixer", testPath: "/tests/stuck-pixel-fixer" },
         { label: "Bright Pixel Test", testId: "bright-pixel-test", testPath: "/tests/bright-pixel-test" },
-          { label: "Dead Pixel Mapper", testId: "dead-pixel-mapper", testPath: "/tests/dead-pixel-mapper" }]
+          { label: "Dead Pixel Mapper", testId: "dead-pixel-mapper", testPath: "/tools/dead-pixel-mapper" }]
     },
     whatScreenTesterCannotDetermine: [
       "Microscopic physical transistor gate breakdown inside panel substrate",

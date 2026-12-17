@@ -51,10 +51,10 @@ export function TestLibrary({ categories, searchPlaceholder }: { categories: Tes
           {filteredCategories.map(cat => (
             <div key={cat.id}>
               <div className="flex items-center gap-6 mb-8">
-                <h2 className="text-sm font-mono font-semibold uppercase tracking-[0.2em] text-foreground whitespace-nowrap">
+                <h2 className="text-sm font-mono font-semibold uppercase tracking-[0.2em] text-foreground">
                   {cat.title}
                 </h2>
-                <div className="h-px w-full bg-border/60"></div>
+                <div className="h-px flex-1 bg-border/60"></div>
               </div>
               <div className="flex flex-col">
                 {cat.tests.map(test => (

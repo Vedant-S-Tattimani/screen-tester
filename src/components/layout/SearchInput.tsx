@@ -1,5 +1,7 @@
 "use client";
 
+import { labTools } from "@/data/lab";
+import { testPath } from "@/data/testPath";
 import { useState, useRef, useEffect, useMemo } from "react";
 import { useRouter } from "@/i18n/routing";
 import { useLocale, useTranslations } from "next-intl";
@@ -59,7 +61,7 @@ export function SearchInput({
     const q = query.trim().toLowerCase();
     if (!q) return [];
 
-    const matchedTests: SearchResultItem[] = monitorTests
+    const matchedTests: SearchResultItem[] = monitorTests.filter(t => testPath(t.id).startsWith("/tests/"))
       .filter(t => {
         const title = tTestPages.has(`${t.id}.title`) ? tTestPages(`${t.id}.title`) : "";
         return (
@@ -77,7 +79,7 @@ export function SearchInput({
           id: t.id,
           title,
           subtitle: `${t.category.toUpperCase()} TEST`,
-          href: `/tests/${t.id}`
+          href: testPath(t.id)
         };
       });
 
@@ -187,7 +189,10 @@ export function SearchInput({
         href: tl.href
       }));
 
-    return [...matchedTests, ...matchedTools, ...matchedWorkflows, ...matchedGuides, ...matchedResources];
+    const labMatches = labTools.filter(tool =>
+      [tool.id,tool.title,tool.description].some(value => value.toLowerCase().includes(q))
+    ).slice(0, 4).map(tool => ({...tool, type:"test" as const, subtitle:"TOOL"}))
+    return [...matchedTests, ...labMatches, ...matchedTools, ...matchedWorkflows, ...matchedGuides, ...matchedResources];
   }, [query, locale, tTestPages, tInspection, tHeader, tTools]);
 
   const navigateOrOpen = (item: SearchResultItem) => {
@@ -257,7 +262,7 @@ export function SearchInput({
           onKeyDown={handleKeyDown}
           placeholder={effectivePlaceholder}
           aria-label={effectivePlaceholder}
-          className="w-full bg-transparent text-gray-900 placeholder:text-gray-500 text-xs focus:outline-none"
+          className="min-w-0 w-full bg-transparent text-gray-900 placeholder:text-gray-500 text-xs focus:outline-none"
         />
         {query && (
           <button
@@ -274,7 +279,7 @@ export function SearchInput({
       </div>
 
       {isOpen && results.length > 0 && (
-        <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200/90 rounded-2xl shadow-xl overflow-hidden z-50 py-1 max-h-96 overflow-y-auto">
+        <div className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200/90 rounded-2xl shadow-xl overflow-hidden z-50 py-1 max-h-[min(24rem,55dvh)] overflow-y-auto overscroll-contain">
           {results.map((item, idx) => (
             <button
               key={`${item.type}-${item.id}`}

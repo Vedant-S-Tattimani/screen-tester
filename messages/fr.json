@@ -46,7 +46,7 @@
       "contrast": "Contraste",
       "ghosting": "Test de Ghosting",
       "refreshRate": "Test de Taux de Rafraîchissement",
-      "viewAllTests": "Voir les 82 Tests",
+      "viewAllTests": "Voir tous les tests",
       "troubleshootInspect": "Dépanner et Inspecter",
       "diagnoseProblem": "Diagnostiquer un Problème",
       "wizardBadge": "ASSISTANT",
@@ -216,10 +216,11 @@
     "step3Desc": "Tamisez l'éclairage ambiant pour les fuites de lumière et le contraste. Observez la dalle de face et sous différents angles.",
     "allTestsTitle": "TOUS LES TESTS D'ÉCRAN",
     "allTestsSubtitle": "Explorez tous les tests disponibles pour vérifier votre écran.",
-    "allTestsSearchPlaceholder": "Rechercher parmi les 35 tests d'écran...",
+    "allTestsSearchPlaceholder": "Rechercher parmi les 104 tests d'écran...",
     "allTestsFilterAll": "Tous les tests",
-    "allTestsCount": "35 tests",
+    "allTestsCount": "104 tests",
     "allTestsCategories": {
+      "lab": "Tests de saisie et calculatrices",
       "deadPixelsDefects": "Pixels Morts et Défauts de Dalle",
       "colorGamut": "Couleur et Étalonnage du Gamut",
       "brightnessContrast": "Luminosité, Contraste et Dégradés",
@@ -975,10 +976,10 @@
       ]
     },
     "input-lag-test": {
-      "title": "Visualiseur d'Input Lag et Latence d'Affichage",
-      "metaTitle": "Test de Latence d'Entrée",
-      "description": "Visualisez le délai de traitement de l'affichage et la latence clic-vers-photon.",
-      "metaDescription": "Mesurez la latence d'entrée et clic-à-photon. Test de réaction en 10 essais avec histogramme et analyse statistique.",
+      "title": "Réaction visuelle en 10 essais",
+      "metaTitle": "Réaction visuelle en 10 essais",
+      "description": "Le temps inclut votre réaction et les délais du navigateur. La latence matérielle seule ne peut pas être mesurée.",
+      "metaDescription": "Le temps inclut votre réaction et les délais du navigateur. La latence matérielle seule ne peut pas être mesurée.",
       "instructions": [
         "<strong>Commandes:</strong> Faites défiler les couleurs avec la touche <kbd class=\"px-1 bg-background border border-border rounded\">Espace</kbd> ou <kbd class=\"px-1 bg-background border border-border rounded\">→</kbd>.",
         "<strong>Observation:</strong> Vérifiez l'uniformité des couleurs et l'absence de dérives sur les bords.",
@@ -1055,14 +1056,14 @@
       ]
     },
     "oled-burn-in-calculator": {
-      "title": "Calculateur de Risque de Marquage OLED et Longévité",
-      "description": "Estimez la probabilité de rémanence et les zones statiques à risque sur dalles OLED et QD-OLED.",
-      "metaTitle": "Calculateur de Marquage OLED & QD-OLED - Estimation de Durée de Vie",
-      "metaDescription": "Calculez l'usure de votre écran OLED en fonction de vos habitudes et de la luminosité.",
+      "title": "Exposition OLED",
+      "description": "Comparez les contenus fixes. Le score ne prédit ni la durée de vie ni la probabilité de marquage.",
+      "metaTitle": "Exposition OLED",
+      "metaDescription": "Comparez les contenus fixes. Le score ne prédit ni la durée de vie ni la probabilité de marquage.",
       "instructions": [
         "Sélectionnez votre type de dalle OLED (WOLED MLA, QD-OLED Gen 3, AMOLED).",
         "Indiquez vos heures d'utilisation quotidienne, la part d'éléments fixes et la luminosité.",
-        "Consultez la projection du risque à 1, 3 et 5 ans et appliquez les réglages préventifs."
+        "Comparez les contenus fixes. Le score ne prédit ni la durée de vie ni la probabilité de marquage."
       ]
     },
     "mouse-polling-test": {
@@ -1154,14 +1155,12 @@
       ]
     },
     "hdr-peak-brightness-test": {
-      "title": "Luminance Maximale HDR et Test d'Écrêtage",
-      "description": "Mire calibrée ST.2084 PQ (100 à 4 000 nits) pour évaluer le mappage tonal et l'écrêtage des hautes lumières.",
-      "metaTitle": "Test de Luminance Maximale HDR - Écrêtage de 100 à 4000 Nits",
-      "metaDescription": "Testez l'écrêtage HDR à 100, 400, 600, 1000 et 4000 nits pour calibrer Windows et vos jeux vidéo.",
+      "title": "Séparation des tons RVB",
+      "description": "Comparez deux gris. Ce test ne mesure pas le pic HDR en nits.",
+      "metaTitle": "Séparation des tons RVB",
+      "metaDescription": "Comparez deux gris. Ce test ne mesure pas le pic HDR en nits.",
       "instructions": [
-        "Vérifiez que le mode HDR est bien activé dans les paramètres de votre écran sous l'OS.",
-        "Parcourez les paliers de luminance de 100 nits jusqu'à 4 000 nits.",
-        "Vérifiez si le carré intérieur reste discernable du cadre extérieur ou s'il se confond en blanc brûlé."
+        "Comparez deux gris. Ce test ne mesure pas le pic HDR en nits."
       ]
     },
     "audio-latency-test": {
@@ -2725,8 +2724,8 @@
       "description": "Détectez la préférence mode sombre et prévisualisez l'UI dans les deux thèmes."
     },
     "inputLagTest": {
-      "title": "Visualiseur d'Input Lag et Latence d'Affichage",
-      "description": "Visualisez le délai de traitement de l'affichage et la latence clic-vers-photon."
+      "title": "Réaction visuelle en 10 essais",
+      "description": "Le temps inclut votre réaction et les délais du navigateur. La latence matérielle seule ne peut pas être mesurée."
     },
     "ambientLightTest": {
       "title": "Capteur de Lumière Ambiante",
@@ -2880,7 +2879,7 @@
       "stdDev": "Écart-type",
       "histogram": "Distribution des temps de réponse",
       "reset": "Recommencer le test",
-      "browserNote": "Mesure le délai entre le signal visuel et le clic sur 10 essais successifs.",
+      "browserNote": "Le temps inclut votre réaction et les délais du navigateur. La latence matérielle seule ne peut pas être mesurée.",
       "excellent": "Excellent",
       "good": "Bon",
       "average": "Moyen",
@@ -3090,8 +3089,8 @@
       "description": "Détectez le tramage temporel FRC et le scintillement haute fréquence responsable de fatigue oculaire."
     },
     "hdrPeakBrightnessTest": {
-      "title": "Luminance Maximale HDR et Écrêtage",
-      "description": "Identifiez les seuils d'écrêtage et le mappage tonal sur des mires de 100 à 4 000 nits."
+      "title": "Séparation des tons RVB",
+      "description": "Comparez deux gris. Ce test ne mesure pas le pic HDR en nits."
     },
     "audioLatencyTest": {
       "title": "Latence du Matériel Audio et Mémoire Tampon",
@@ -5265,8 +5264,8 @@
         "description": "Localisez les pixels défectueux et vérifiez la conformité ISO 9241-307."
       },
       "oledBurnInCalculator": {
-        "title": "Calculateur de Marquage OLED",
-        "description": "Évaluez l'usure de votre dalle OLED et repérez les éléments statiques à risque."
+        "title": "Exposition OLED",
+        "description": "Comparez les contenus fixes. Le score ne prédit ni la durée de vie ni la probabilité de marquage."
       },
       "displayCertificate": {
         "title": "Certificat d'Inspection",
@@ -8040,7 +8039,7 @@
       "screen-flicker-test": "Flicker Test",
       "hdr-capability-test": "HDR Capability Test",
       "hdr-test": "HDR Visual Test",
-      "hdr-peak-brightness-test": "HDR Peak Brightness",
+      "hdr-peak-brightness-test": "Séparation des tons RVB",
       "color-gamut-test": "Color Gamut Test",
       "color-accuracy-test": "Color Accuracy Test",
       "color-temperature-test": "Color Temperature Test",
@@ -8066,7 +8065,7 @@
       "audio-sync-test": "Audio Sync Test",
       "network-speed-test": "Internet Speed Test",
       "gamepad-test": "Gamepad Test",
-      "input-lag-test": "Input Lag Test",
+      "input-lag-test": "Réaction visuelle en 10 essais",
       "vibration-test": "Vibration Test",
       "inspection-laptop": "Laptop Display Inspection",
       "inspection-oled": "OLED Display Inspection",

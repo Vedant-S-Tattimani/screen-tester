@@ -46,7 +46,7 @@
       "contrast": "コントラスト",
       "ghosting": "ゴーストテスト",
       "refreshRate": "リフレッシュレートテスト",
-      "viewAllTests": "82すべてのテストを見る",
+      "viewAllTests": "すべてのテストを見る",
       "troubleshootInspect": "トラブルシューティングと検査",
       "diagnoseProblem": "問題を診断する",
       "wizardBadge": "ウィザード",
@@ -216,10 +216,11 @@
     "step3Desc": "バックライト漏れやコントラストを確認する際は室内の照明を落とし、正面だけでなく斜めの角度からも観察してください。",
     "allTestsTitle": "すべての画面テスト",
     "allTestsSubtitle": "ディスプレイの診断に利用可能なすべてのテストを一覧。",
-    "allTestsSearchPlaceholder": "35種類の画面テストを検索...",
+    "allTestsSearchPlaceholder": "104種類の画面テストを検索...",
     "allTestsFilterAll": "すべてのテスト",
-    "allTestsCount": "35テスト",
+    "allTestsCount": "104テスト",
     "allTestsCategories": {
+      "lab": "入力テストと計算ツール",
       "deadPixelsDefects": "ドット抜け・パネル欠陥検査",
       "colorGamut": "色彩・色域キャリブレーション",
       "brightnessContrast": "輝度・コントラスト・グラデーション",
@@ -967,10 +968,10 @@
       ]
     },
     "input-lag-test": {
-      "title": "ディスプレイ入力遅延（インプットラグ）可視化テスト",
-      "metaTitle": "入力遅延テスト",
-      "description": "映像信号処理遅延やクリックから画面描画までのクリックスルー遅延（Click-to-Photon）を可視化します。",
-      "metaDescription": "入力遅延とクリックからフォトンまでのレイテンシーを測定。ヒストグラムと統計分析付きの10回テスト。",
+      "title": "視覚反応テスト（10回）",
+      "metaTitle": "視覚反応テスト（10回）",
+      "description": "反応時間とブラウザの遅延を含むため、機器単体の入力遅延は測定できません。",
+      "metaDescription": "反応時間とブラウザの遅延を含むため、機器単体の入力遅延は測定できません。",
       "instructions": [
         "点滅するインジケーターに合わせて画面をクリックまたはタップします。",
         "クリック入力から画面ピクセルが反応するまでの視覚的遅延を記録し、入力ラグを推計します。"
@@ -1044,14 +1045,14 @@
       ]
     },
     "oled-burn-in-calculator": {
-      "title": "OLED焼き付きリスク＆寿命計算ツール",
-      "description": "OLEDおよびQD-OLEDパネルの焼き付き確率、推定耐用年数、固定UIの危険度を算出します。",
-      "metaTitle": "OLED・QD-OLED焼き付きリスク計算ツール - パネル寿命予測",
-      "metaDescription": "使用時間、静止要素の割合、輝度からOLEDパネルの焼き付きリスクと寿命を予測します。",
+      "title": "OLED静止画表示の比較",
+      "description": "静止画の表示負荷を比較します。焼き付きの確率や寿命を予測するものではありません。",
+      "metaTitle": "OLED静止画表示の比較",
+      "metaDescription": "静止画の表示負荷を比較します。焼き付きの確率や寿命を予測するものではありません。",
       "instructions": [
         "パネル世代（WOLED MLA、QD-OLED第3世代、AMOLED）を選択します。",
         "1日の使用時間、タスクバー等の固定表示割合、通常時の輝度を入力してください。",
-        "1年・3年・5年後のリスク予測と、パネル寿命を延ばす対策を確認します。"
+        "静止画の表示負荷を比較します。焼き付きの確率や寿命を予測するものではありません。"
       ]
     },
     "mouse-polling-test": {
@@ -1143,14 +1144,12 @@
       ]
     },
     "hdr-peak-brightness-test": {
-      "title": "HDRピーク輝度＆白飛びクリッピングテスト",
-      "description": "ST.2084 PQ準拠（100〜4,000nits）のハイライト階段パターンで、HDRトーンマッピングの白飛び限界を検証します。",
-      "metaTitle": "HDRピーク輝度＆クリッピングテスト - 100〜4000 Nits",
-      "metaDescription": "HDR表示での白飛び限界を100、400、600、1000、4000nitsで測定。Windows HDRやゲームの明るさ調整に最適です。",
+      "title": "RGB階調比較",
+      "description": "2つのグレーを比較します。HDRの最大輝度をニトで測定することはできません。",
+      "metaTitle": "RGB階調比較",
+      "metaDescription": "2つのグレーを比較します。HDRの最大輝度をニトで測定することはできません。",
       "instructions": [
-        "OSの設定でHDRがオンになっていることを確認してください。",
-        "100nitsから4,000nitsまでの輝度階層を順番に切り替えます。",
-        "内側の四角形が外側の枠と区別できるか、または白飛びして完全に潰れているかを確認します。"
+        "2つのグレーを比較します。HDRの最大輝度をニトで測定することはできません。"
       ]
     },
     "audio-latency-test": {
@@ -2714,8 +2713,8 @@
       "description": "OSのダークモード設定を検出し、両テーマでUIをプレビューします。"
     },
     "inputLagTest": {
-      "title": "ディスプレイ入力遅延（インプットラグ）可視化テスト",
-      "description": "映像信号処理遅延やクリックから画面描画までのクリックスルー遅延（Click-to-Photon）を可視化します。"
+      "title": "視覚反応テスト（10回）",
+      "description": "反応時間とブラウザの遅延を含むため、機器単体の入力遅延は測定できません。"
     },
     "ambientLightTest": {
       "title": "環境光センサーテスト",
@@ -2869,7 +2868,7 @@
       "stdDev": "標準偏差",
       "histogram": "反応時間分布ヒストグラム",
       "reset": "テストをやり直す",
-      "browserNote": "10回の試行で画面色の変化からイベント検出までの時間を計測します。",
+      "browserNote": "反応時間とブラウザの遅延を含むため、機器単体の入力遅延は測定できません。",
       "excellent": "極めて優秀",
       "good": "優秀",
       "average": "標準",
@@ -3079,8 +3078,8 @@
       "description": "目の疲れや頭痛の原因となるFRC時間的ディザリングと高速ピクセル明滅を検出します。"
     },
     "hdrPeakBrightnessTest": {
-      "title": "HDRピーク輝度＆白飛びクリッピング",
-      "description": "100〜4,000nitsのハイライトパッチでトーンマッピングのロールオフと白飛び限界を特定します。"
+      "title": "RGB階調比較",
+      "description": "2つのグレーを比較します。HDRの最大輝度をニトで測定することはできません。"
     },
     "audioLatencyTest": {
       "title": "オーディオハードウェア遅延＆バッファ診断",
@@ -5254,8 +5253,8 @@
         "description": "欠陥ピクセルの座標を記録し、ISO 9241-307保証基準を判定。"
       },
       "oledBurnInCalculator": {
-        "title": "OLED焼き付き計算ツール",
-        "description": "OLEDパネルの焼き付きリスクと寿命を予測。"
+        "title": "OLED静止画表示の比較",
+        "description": "静止画の表示負荷を比較します。焼き付きの確率や寿命を予測するものではありません。"
       },
       "displayCertificate": {
         "title": "ディスプレイ品質証明書",
@@ -8029,7 +8028,7 @@
       "screen-flicker-test": "Flicker Test",
       "hdr-capability-test": "HDR Capability Test",
       "hdr-test": "HDR Visual Test",
-      "hdr-peak-brightness-test": "HDR Peak Brightness",
+      "hdr-peak-brightness-test": "RGB階調比較",
       "color-gamut-test": "Color Gamut Test",
       "color-accuracy-test": "Color Accuracy Test",
       "color-temperature-test": "Color Temperature Test",
@@ -8055,7 +8054,7 @@
       "audio-sync-test": "Audio Sync Test",
       "network-speed-test": "Internet Speed Test",
       "gamepad-test": "Gamepad Test",
-      "input-lag-test": "Input Lag Test",
+      "input-lag-test": "視覚反応テスト（10回）",
       "vibration-test": "Vibration Test",
       "inspection-laptop": "Laptop Display Inspection",
       "inspection-oled": "OLED Display Inspection",

@@ -1,3 +1,4 @@
+import { testPath } from "@/data/testPath";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -471,7 +472,7 @@ export default async function KnowledgeArticlePage({
                     return (
                       <Link
                         key={test.id}
-                        href={`/tests/${test.id}`}
+                        href={testPath(test.id)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="group block border border-gray-200 rounded-xl p-3 hover:border-blue-500 hover:bg-blue-50/30 transition-all"

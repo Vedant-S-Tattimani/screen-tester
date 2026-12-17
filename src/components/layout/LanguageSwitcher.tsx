@@ -47,7 +47,7 @@ export function LanguageSwitcher({ dropUp = false }: LanguageSwitcherProps = {})
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-1 text-xs font-semibold text-gray-700 hover:text-gray-950 transition-colors px-1.5 py-1 rounded focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-hidden cursor-pointer"
+        className="flex items-center gap-1 min-h-11 text-xs font-semibold text-gray-700 hover:text-gray-950 transition-colors px-1.5 py-1 rounded focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-hidden cursor-pointer"
         aria-expanded={isOpen}
         aria-label={t("label")}
       >
@@ -56,7 +56,7 @@ export function LanguageSwitcher({ dropUp = false }: LanguageSwitcherProps = {})
       </button>
 
       {isOpen && (
-        <div className={`absolute right-0 ${dropUp ? "bottom-full mb-2" : "top-full mt-2"} w-36 bg-white border border-gray-200 rounded-xl shadow-xl overflow-hidden z-50 py-1`}>
+        <div className={`absolute right-0 ${dropUp ? "bottom-full mb-2" : "top-full mt-2"} w-40 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain bg-white border border-gray-200 rounded-xl shadow-xl z-50 py-1`}>
           <ul className="flex flex-col" role="listbox">
             {locales.map((l) => (
               <li key={l} role="none">
@@ -64,7 +64,7 @@ export function LanguageSwitcher({ dropUp = false }: LanguageSwitcherProps = {})
                   role="option"
                   aria-selected={locale === l}
                   onClick={() => handleSelect(l)}
-                  className={`w-full text-left px-3.5 py-1.5 text-xs transition-colors flex items-center justify-between cursor-pointer ${
+                  className={`w-full min-h-11 text-left px-3.5 py-1.5 text-xs transition-colors flex items-center justify-between cursor-pointer ${
                     locale === l 
                       ? "bg-blue-50 text-blue-900 font-semibold" 
                       : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"

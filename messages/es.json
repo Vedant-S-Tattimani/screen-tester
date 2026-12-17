@@ -46,7 +46,7 @@
       "contrast": "Contraste",
       "ghosting": "Test de Ghosting",
       "refreshRate": "Test de Tasa de Actualización",
-      "viewAllTests": "Ver los 82 Tests",
+      "viewAllTests": "Ver todas las pruebas",
       "troubleshootInspect": "Diagnosticar e Inspeccionar",
       "diagnoseProblem": "Diagnosticar un Problema",
       "wizardBadge": "ASISTENTE",
@@ -216,10 +216,11 @@
     "step3Desc": "Atenúa la luz ambiental para fugas de luz y contraste. Observa el panel de frente y desde diferentes ángulos.",
     "allTestsTitle": "TODOS LOS TESTS DE PANTALLA",
     "allTestsSubtitle": "Explora todas las pruebas disponibles para comprobar tu pantalla.",
-    "allTestsSearchPlaceholder": "Buscar entre las 35 pruebas de pantalla...",
+    "allTestsSearchPlaceholder": "Buscar entre las 104 pruebas de pantalla...",
     "allTestsFilterAll": "Todos los tests",
-    "allTestsCount": "35 pruebas",
+    "allTestsCount": "104 pruebas",
     "allTestsCategories": {
+      "lab": "Pruebas de entrada y calculadoras",
       "deadPixelsDefects": "Píxeles Muertos y Defectos de Panel",
       "colorGamut": "Color y Calibración de Gama",
       "brightnessContrast": "Brillo, Contraste y Gradientes",
@@ -965,10 +966,10 @@
       ]
     },
     "input-lag-test": {
-      "title": "Visualizador de Retardo de Entrada y Latencia",
-      "metaTitle": "Test de Latencia de Entrada",
-      "description": "Visualiza el retardo del procesamiento de pantalla y la latencia click-to-photon.",
-      "metaDescription": "Mida la latencia de entrada y clic-a-fotón. Prueba de reacción de 10 intentos con histograma y análisis estadístico.",
+      "title": "Reacción visual en 10 intentos",
+      "metaTitle": "Reacción visual en 10 intentos",
+      "description": "El tiempo incluye tu reacción y los retrasos del navegador. No permite aislar la latencia del hardware.",
+      "metaDescription": "El tiempo incluye tu reacción y los retrasos del navegador. No permite aislar la latencia del hardware.",
       "instructions": [
         "<strong>Controles:</strong> Cambie de color con la tecla <kbd class=\"px-1 bg-background border border-border rounded\">Espacio</kbd> o <kbd class=\"px-1 bg-background border border-border rounded\">→</kbd>.",
         "<strong>Inspección:</strong> Observe si hay saturación desigual o cambios de tono en las esquinas.",
@@ -1044,14 +1045,14 @@
       ]
     },
     "oled-burn-in-calculator": {
-      "title": "Calculadora de Riesgo de Quemado OLED y Longevidad",
-      "description": "Calcule la probabilidad de degradación y zonas de riesgo estático en paneles OLED y QD-OLED.",
-      "metaTitle": "Calculadora de Quemado OLED y QD-OLED - Estimador de Vida Útil",
-      "metaDescription": "Estime la vida útil y el riesgo de retención de imagen estática en pantallas OLED.",
+      "title": "Exposición OLED",
+      "description": "Compara contenido estático. La puntuación no predice la vida útil ni la probabilidad de quemado.",
+      "metaTitle": "Exposición OLED",
+      "metaDescription": "Compara contenido estático. La puntuación no predice la vida útil ni la probabilidad de quemado.",
       "instructions": [
         "Seleccione la tecnología de su panel OLED (WOLED MLA, QD-OLED Gen 3, AMOLED).",
         "<strong>Inspección:</strong> Observe si hay saturación desigual o cambios de tono en las esquinas.",
-        "Consulte la proyección de riesgo a 1, 3 y 5 años junto con pautas de mitigación."
+        "Compara contenido estático. La puntuación no predice la vida útil ni la probabilidad de quemado."
       ]
     },
     "mouse-polling-test": {
@@ -1143,14 +1144,12 @@
       ]
     },
     "hdr-peak-brightness-test": {
-      "title": "Luminancia Pico HDR y Prueba de Recorte",
-      "description": "Patrón calibrado ST.2084 PQ (100 a 4.000 nits) para evaluar el mapeo de tonos y el recorte en altas luces.",
-      "metaTitle": "Prueba de Brillo Pico HDR y Recorte - 100 a 4000 Nits",
-      "metaDescription": "Compruebe el recorte de altas luces en HDR entre 100, 400, 600, 1000 y 4000 nits para calibrar Windows y videojuegos.",
+      "title": "Separación de tonos RGB",
+      "description": "Compara dos grises. No mide el brillo HDR en nits.",
+      "metaTitle": "Separación de tonos RGB",
+      "metaDescription": "Compara dos grises. No mide el brillo HDR en nits.",
       "instructions": [
-        "Asegúrese de tener HDR activado en la configuración de su sistema operativo.",
-        "Recorra los niveles de luminancia desde 100 nits hasta 4.000 nits.",
-        "Compruebe si el recuadro interior escalonado se distingue de la caja exterior o si se funde en blanco quemado."
+        "Compara dos grises. No mide el brillo HDR en nits."
       ]
     },
     "audio-latency-test": {
@@ -2714,8 +2713,8 @@
       "description": "Detecte la preferencia de modo oscuro del SO y previsualice la UI en ambos temas."
     },
     "inputLagTest": {
-      "title": "Visualizador de Retardo de Entrada y Latencia",
-      "description": "Visualiza el retardo del procesamiento de pantalla y la latencia click-to-photon."
+      "title": "Reacción visual en 10 intentos",
+      "description": "El tiempo incluye tu reacción y los retrasos del navegador. No permite aislar la latencia del hardware."
     },
     "ambientLightTest": {
       "title": "Sensor de Luz Ambiental",
@@ -2869,7 +2868,7 @@
       "stdDev": "Desviación estándar",
       "histogram": "Distribución de tiempos de respuesta",
       "reset": "Reiniciar prueba",
-      "browserNote": "Mide el tiempo transcurrido desde el cambio visual hasta el clic en 10 intentos.",
+      "browserNote": "El tiempo incluye tu reacción y los retrasos del navegador. No permite aislar la latencia del hardware.",
       "excellent": "Excelente",
       "good": "Bueno",
       "average": "Promedio",
@@ -3079,8 +3078,8 @@
       "description": "Detecte el tramado temporal FRC y el parpadeo de píxeles de alta frecuencia causante de fatiga visual."
     },
     "hdrPeakBrightnessTest": {
-      "title": "Luminancia Pico HDR y Recorte de Brillo",
-      "description": "Identifique umbrales de recorte y mapeo tonal a través de parches de 100 a 4.000 nits."
+      "title": "Separación de tonos RGB",
+      "description": "Compara dos grises. No mide el brillo HDR en nits."
     },
     "audioLatencyTest": {
       "title": "Latencia de Hardware de Audio y Búfer",
@@ -5254,8 +5253,8 @@
         "description": "Localice píxeles defectuosos y evalúe la garantía ISO 9241-307."
       },
       "oledBurnInCalculator": {
-        "title": "Calculadora de Quemado OLED",
-        "description": "Estime riesgo de quemado y zonas de peligro estático en pantallas OLED."
+        "title": "Exposición OLED",
+        "description": "Compara contenido estático. La puntuación no predice la vida útil ni la probabilidad de quemado."
       },
       "displayCertificate": {
         "title": "Certificado de Pantalla",
@@ -8029,7 +8028,7 @@
       "screen-flicker-test": "Flicker Test",
       "hdr-capability-test": "HDR Capability Test",
       "hdr-test": "HDR Visual Test",
-      "hdr-peak-brightness-test": "HDR Peak Brightness",
+      "hdr-peak-brightness-test": "Separación de tonos RGB",
       "color-gamut-test": "Color Gamut Test",
       "color-accuracy-test": "Color Accuracy Test",
       "color-temperature-test": "Color Temperature Test",
@@ -8055,7 +8054,7 @@
       "audio-sync-test": "Audio Sync Test",
       "network-speed-test": "Internet Speed Test",
       "gamepad-test": "Gamepad Test",
-      "input-lag-test": "Input Lag Test",
+      "input-lag-test": "Reacción visual en 10 intentos",
       "vibration-test": "Vibration Test",
       "inspection-laptop": "Laptop Display Inspection",
       "inspection-oled": "OLED Display Inspection",

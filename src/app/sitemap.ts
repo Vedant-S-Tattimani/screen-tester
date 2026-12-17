@@ -1,3 +1,5 @@
+import { labTools } from "@/data/lab";
+import { testPath } from "@/data/testPath";
 import { MetadataRoute } from 'next';
 import { routing } from '@/i18n/routing';
 import { monitorTests } from '@/data/tests';
@@ -47,8 +49,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/terms', priority: 0.3, changeFrequency: 'yearly' as const },
   ];
 
-  const testRoutes = monitorTests.map(test => ({
-    path: `/tests/${test.id}`,
+  const testRoutes = monitorTests.filter(test => testPath(test.id).startsWith("/tests/")).map(test => ({
+    path: testPath(test.id),
     priority: 0.8,
     changeFrequency: 'monthly' as const
   }));
@@ -65,7 +67,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: 'monthly' as const
   }));
 
-  const allRoutes = [...coreRoutes, ...testRoutes, ...guideRoutes, ...knowledgeRoutes];
+  const allRoutes = [...coreRoutes, ...labTools.map(tool => ({path: tool.href, priority: 0.8, changeFrequency: "monthly" as const})), ...testRoutes, ...guideRoutes, ...knowledgeRoutes];
 
   allRoutes.forEach((route) => {
     routing.locales.forEach((locale) => {

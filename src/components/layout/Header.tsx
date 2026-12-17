@@ -1,5 +1,6 @@
 "use client";
 
+import DeviceMenu from "./DeviceMenu";
 import Image from "next/image";
 import logoImg from "../../../public/logo.png";
 import "@/components/ExtensionCleanup";
@@ -54,12 +55,12 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-xs border-b border-gray-200/80 h-16">
-      <div className="mx-auto flex h-full max-w-[1360px] items-center justify-between px-6 sm:px-8 lg:px-12">
+      <div className="mx-auto flex h-full max-w-[1360px] items-center justify-between gap-2 px-3 sm:px-8 xl:px-12">
         
         {/* Brand: Logo + SCREEN TESTER + Tagline */}
         <Link 
           href="/" 
-          className="inline-flex items-center gap-2.5 sm:gap-3 group select-none py-1 focus-visible:ring-2 focus-visible:ring-gray-900 rounded" 
+          className="inline-flex items-center gap-1.5 sm:gap-3 group select-none py-1 focus-visible:ring-2 focus-visible:ring-gray-900 rounded"
           onClick={() => {
             setMobileOpen(false);
             setOpenDropdown(null);
@@ -75,17 +76,17 @@ export function Header() {
             className="w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0 aspect-square"
           />
           <div className="flex flex-col">
-            <span className="font-mono text-[13px] sm:text-[14px] font-bold uppercase tracking-[0.14em] text-gray-950 block leading-tight">
+            <span className="font-mono text-[11px] min-[365px]:text-[13px] sm:text-[14px] font-bold uppercase tracking-[0.14em] text-gray-950 block leading-tight">
               SCREEN TESTER
             </span>
-            <span className="text-[8.5px] font-mono font-medium tracking-[0.2em] text-gray-500 block uppercase">
+            <span className="max-[440px]:hidden text-[8.5px] font-mono font-medium tracking-[0.2em] text-gray-500 block uppercase">
               CHECK · INSPECT · UNDERSTAND
             </span>
           </div>
         </Link>
 
         {/* Center Navigation Dropdowns */}
-        <nav className="hidden lg:flex items-center gap-7 lg:gap-8 h-full" aria-label="Main Navigation">
+        <nav className="hidden xl:flex items-center gap-7 lg:gap-8 h-full" aria-label="Main Navigation">
           
           {/* 1. Tests Dropdown */}
           <div 
@@ -106,7 +107,7 @@ export function Header() {
             </button>
 
             {openDropdown === "tests" && (
-              <div className="absolute top-full left-1/2 -translate-x-1/2 w-64 bg-white border border-gray-200/90 rounded-2xl shadow-xl p-2 z-50 animate-in fade-in-50 zoom-in-95 duration-100">
+              <div className="absolute top-full left-1/2 -translate-x-1/2 w-64 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain bg-white border border-gray-200/90 rounded-2xl shadow-xl p-2 z-50 animate-in fade-in-50 zoom-in-95 duration-100">
                 <div className="text-[10px] font-mono uppercase tracking-wider text-gray-500 px-3 py-1.5 border-b border-gray-100 mb-1">
                   {t("dropdown.popularTests")}
                 </div>
@@ -205,7 +206,7 @@ export function Header() {
             </button>
 
             {openDropdown === "inspection" && (
-              <div className="absolute top-full left-1/2 -translate-x-1/2 w-64 bg-white border border-gray-200/90 rounded-2xl shadow-xl p-2 z-50 animate-in fade-in-50 zoom-in-95 duration-100">
+              <div className="absolute top-full left-1/2 -translate-x-1/2 w-64 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain bg-white border border-gray-200/90 rounded-2xl shadow-xl p-2 z-50 animate-in fade-in-50 zoom-in-95 duration-100">
                 <div className="text-[10px] font-mono uppercase tracking-wider text-gray-500 px-3 py-1.5 border-b border-gray-100 mb-1">
                   {t("dropdown.troubleshootInspect")}
                 </div>
@@ -308,7 +309,7 @@ export function Header() {
             </button>
 
             {openDropdown === "tools" && (
-              <div className="absolute top-full left-1/2 -translate-x-1/2 w-64 bg-white border border-gray-200/90 rounded-2xl shadow-xl p-2 z-50 animate-in fade-in-50 zoom-in-95 duration-100">
+              <div className="absolute top-full left-1/2 -translate-x-1/2 w-64 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain bg-white border border-gray-200/90 rounded-2xl shadow-xl p-2 z-50 animate-in fade-in-50 zoom-in-95 duration-100">
                 <div className="text-[10px] font-mono uppercase tracking-wider text-gray-500 px-3 py-1.5 border-b border-gray-100 mb-1">
                   {t("dropdown.utilitiesTools")}
                 </div>
@@ -387,7 +388,7 @@ export function Header() {
             </button>
 
             {openDropdown === "guides" && (
-              <div className="absolute top-full left-1/2 -translate-x-1/2 w-64 bg-white border border-gray-200/90 rounded-2xl shadow-xl p-2 z-50 animate-in fade-in-50 zoom-in-95 duration-100">
+              <div className="absolute top-full left-1/2 -translate-x-1/2 w-64 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain bg-white border border-gray-200/90 rounded-2xl shadow-xl p-2 z-50 animate-in fade-in-50 zoom-in-95 duration-100">
                 <div className="text-[10px] font-mono uppercase tracking-wider text-gray-500 px-3 py-1.5 border-b border-gray-100 mb-1">
                   {t("dropdown.knowledgeBase")}
                 </div>
@@ -453,19 +454,20 @@ export function Header() {
         </nav>
 
         {/* Right Section: Embedded Search Bar + Language Switcher */}
-        <div className="flex items-center gap-3 sm:gap-4">
+        <div className="flex items-center gap-1 sm:gap-4">
           
           {/* Desktop Search Bar matching reference pill */}
-          <div className="hidden lg:block lg:w-64">
+          <div className="hidden xl:block xl:w-48 2xl:w-56">
             <SearchInput id="header-search-input" name="q" placeholder={t("searchPlaceholder")} />
           </div>
 
+          <DeviceMenu />
           {/* Language Selector */}
           <LanguageSwitcher />
 
           {/* Mobile Menu Toggle Button */}
           <button
-            className="lg:hidden p-1.5 text-gray-600 hover:text-gray-950 transition-colors focus-visible:ring-2 focus-visible:ring-gray-900 rounded cursor-pointer"
+            className="xl:hidden grid size-11 place-items-center text-gray-600 hover:text-gray-950 transition-colors focus-visible:ring-2 focus-visible:ring-gray-900 rounded cursor-pointer"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
@@ -477,7 +479,7 @@ export function Header() {
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden absolute top-full left-0 right-0 bg-white border-b border-gray-200 shadow-xl flex flex-col py-4 px-6 space-y-4 z-50 animate-in fade-in duration-150">
+        <div className="mobile-nav xl:hidden absolute top-full left-0 right-0 overflow-y-auto overscroll-contain bg-white border-b border-gray-200 shadow-xl flex flex-col py-4 px-4 sm:px-8 space-y-4 z-50 animate-in fade-in duration-150">
           <div className="mb-1">
             <SearchInput id="header-search-input-mobile" name="q" onSelect={() => setMobileOpen(false)} placeholder={t("searchPlaceholder")} />
           </div>
@@ -490,7 +492,7 @@ export function Header() {
             >
               {t("nav.tests")}
             </Link>
-            <div className="grid grid-cols-2 gap-2 text-xs text-gray-600 pl-2">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-3 text-sm text-gray-600">
               <Link href="/tests/dead-pixel-test" target="_blank" rel="noopener noreferrer" onClick={() => setMobileOpen(false)} className="hover:text-gray-950 py-1">{t("dropdown.deadPixels")}</Link>
               <Link href="/tests/color-test" target="_blank" rel="noopener noreferrer" onClick={() => setMobileOpen(false)} className="hover:text-gray-950 py-1">{t("dropdown.colorTest")}</Link>
               <Link href="/tests/brightness-test" target="_blank" rel="noopener noreferrer" onClick={() => setMobileOpen(false)} className="hover:text-gray-950 py-1">{t("dropdown.brightness")}</Link>
@@ -508,7 +510,7 @@ export function Header() {
             >
               {t("nav.inspection")}
             </Link>
-            <div className="grid grid-cols-2 gap-2 text-xs text-gray-600 pl-2">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-3 text-sm text-gray-600">
               <Link href="/monitor-inspection/diagnostic" onClick={() => setMobileOpen(false)} className="hover:text-purple-700 py-1 font-semibold text-purple-700">{t("dropdown.diagnoseProblem")}</Link>
               <Link href="/monitor-inspection/general" onClick={() => setMobileOpen(false)} className="hover:text-gray-950 py-1">{t("dropdown.generalCheckup")}</Link>
               <Link href="/monitor-inspection/used" onClick={() => setMobileOpen(false)} className="hover:text-gray-950 py-1">{t("dropdown.usedMonitor")}</Link>
@@ -528,7 +530,7 @@ export function Header() {
             >
               {t("nav.tools")}
             </Link>
-            <div className="grid grid-cols-2 gap-2 text-xs text-gray-600 pl-2">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-3 text-sm text-gray-600">
               <Link href="/tests/display-info" target="_blank" rel="noopener noreferrer" onClick={() => setMobileOpen(false)} className="hover:text-gray-950 py-1">{t("dropdown.displayInfo")}</Link>
               <Link href="/tests/resolution-checker" target="_blank" rel="noopener noreferrer" onClick={() => setMobileOpen(false)} className="hover:text-gray-950 py-1">{t("dropdown.resolutionPpi")}</Link>
               <Link href="/tests/compare-displays" target="_blank" rel="noopener noreferrer" onClick={() => setMobileOpen(false)} className="hover:text-gray-950 py-1">{t("dropdown.compareDisplays")}</Link>
@@ -545,7 +547,7 @@ export function Header() {
             >
               {t("nav.guides")}
             </Link>
-            <div className="grid grid-cols-2 gap-2 text-xs text-gray-600 pl-2">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-3 text-sm text-gray-600">
               <Link href="/knowledge-base" onClick={() => setMobileOpen(false)} className="hover:text-gray-950 py-1 font-medium text-blue-600">{t("dropdown.knowledgeBase")}</Link>
               <Link href="/knowledge-base/troubleshooting" onClick={() => setMobileOpen(false)} className="hover:text-gray-950 py-1 font-medium text-amber-600">{t("dropdown.troubleshooting")}</Link>
               <Link href="/guides/laptop-screen-test" onClick={() => setMobileOpen(false)} className="hover:text-gray-950 py-1">{t("guides.laptop")}</Link>

@@ -46,7 +46,7 @@
       "contrast": "Contrast",
       "ghosting": "Ghosting Test",
       "refreshRate": "Refresh Rate Test",
-      "viewAllTests": "View All 82 Tests",
+      "viewAllTests": "View all tests",
       "troubleshootInspect": "Troubleshoot & Inspect",
       "diagnoseProblem": "Diagnose a Problem",
       "wizardBadge": "WIZARD",
@@ -253,12 +253,13 @@
     "step2Desc": "Toggle fullscreen mode (press F11) so browser toolbars, tabs, and operating-system taskbars do not obstruct edge pixels.",
     "step3Title": "Inspect Under Controlled Light",
     "step3Desc": "Dim room lighting when checking backlight bleed and contrast. Inspect the panel from both direct and off-axis angles.",
-    "allTestsTitle": "ALL SCREEN TESTS",
-    "allTestsSubtitle": "Explore all tests available for checking your display.",
-    "allTestsSearchPlaceholder": "Quick search 35 display & device tests...",
+    "allTestsTitle": "Screen tests and tools",
+    "allTestsSubtitle": "Choose a category or search across the library.",
+    "allTestsSearchPlaceholder": "Search tests and tools",
     "allTestsFilterAll": "All Tests",
-    "allTestsCount": "35 tests",
+    "allTestsCount": "104 tests",
     "allTestsCategories": {
+      "lab": "Input tests & calculators",
       "deadPixelsDefects": "Dead Pixels & Panel Defects",
       "colorGamut": "Color & Gamut Calibration",
       "brightnessContrast": "Brightness, Contrast & Gradients",
@@ -268,7 +269,7 @@
       "hardwareSensors": "Hardware, Sensors & Input Diagnostics",
       "toolsCalculators": "Calculators & Inspection Tools"
     },
-    "allTestsNoResults": "No tests found matching",
+    "allTestsNoResults": "No results in this category.",
     "moreFreeTestingToolsTitle": "More Free Testing Tools",
     "keyboardTesterTitle": "Keyboard Tester",
     "keyboardTesterDesc": "Test every key on your keyboard online with our free Keyboard Tester.",
@@ -390,7 +391,7 @@
     "searchPlaceholder": "Search tests...",
     "subtitle": "Explore our complete library of monitor testing utilities. All tests run locally in your browser.",
     "relatedTitle": "Related Tests",
-    "noResults": "No tests found matching \"{query}\""
+    "noResults": "No results in this category. \"{query}\""
   },
   "TestWrapper": {
     "howToTest": "How to test",
@@ -1017,10 +1018,10 @@
       ]
     },
     "input-lag-test": {
-      "title": "Display Input Lag & Latency Visualizer",
-      "metaTitle": "Input Lag & Click-to-Photon Latency Test",
-      "description": "Visualize display pipeline processing delay and click-to-photon screen latency.",
-      "metaDescription": "Measure input lag and click-to-photon latency. 10-trial visual reaction test with histogram, average, and statistical analysis.",
+      "title": "10-Trial Visual Reaction Test",
+      "metaTitle": "Visual Reaction Time Statistics",
+      "description": "Track your responses over ten trials. Results include human reaction time and browser delays.",
+      "metaDescription": "Compare your reaction times. 10-trial visual reaction test with histogram, average, and statistical analysis.",
       "instructions": [
         "Click the gray box to begin the test.",
         "Wait for the box to turn green — do NOT click during the red phase.",
@@ -1097,14 +1098,14 @@
       ]
     },
     "oled-burn-in-calculator": {
-      "title": "OLED Burn-in Risk & Longevity Calculator",
-      "description": "Calculate OLED and QD-OLED panel degradation probability, lifespan in years, and static HUD hazard hotspots.",
-      "metaTitle": "OLED & QD-OLED Burn-in Risk Calculator - Panel Longevity Estimator",
-      "metaDescription": "Estimate OLED and QD-OLED panel lifespan, burn-in risk percentage, and static UI degradation hotspots.",
+      "title": "OLED burn-in exposure calculator",
+      "description": "Compare static content exposure. Scores cannot predict burn-in probability or panel life.",
+      "metaTitle": "OLED burn-in exposure calculator",
+      "metaDescription": "Compare static content exposure. Scores cannot predict burn-in probability or panel life.",
       "instructions": [
         "Select your OLED panel generation (WOLED MLA, QD-OLED Gen 3, AMOLED).",
         "Input your daily usage hours, static UI percentage, and average SDR/HDR brightness.",
-        "Review your projected burn-in risk timeline, expected lifespan, and mitigation recommendations."
+        "Compare static content exposure. Scores cannot predict burn-in probability or panel life."
       ]
     },
     "mouse-polling-test": {
@@ -1196,14 +1197,13 @@
       ]
     },
     "hdr-peak-brightness-test": {
-      "title": "HDR Peak Luminance & Highlight Clipping Test",
-      "description": "Calibrated ST.2084 PQ highlight step pattern (100 to 4,000 nits) to test HDR tone mapping and highlight clipping.",
-      "metaTitle": "HDR Peak Luminance & Clipping Test - 100 to 4000 Nits",
-      "metaDescription": "Test HDR highlight clipping and tone mapping across 100, 400, 600, 1000, and 4000 nits. Calibrate your Windows HDR and game brightness sliders.",
+      "title": "RGB highlight separation",
+      "description": "Compare two gray levels. This pattern cannot measure HDR peak brightness in nits.",
+      "metaTitle": "RGB highlight separation",
+      "metaDescription": "Compare two gray levels. This pattern cannot measure HDR peak brightness in nits.",
       "instructions": [
-        "Ensure Windows HDR or macOS High Dynamic Range is enabled in your system settings.",
-        "Cycle through the luminance tiers from 100 nits up to 4,000 nits.",
-        "Verify whether the inner step square remains distinct from the outer target box or blends into a clipped white block."
+        "Select the outer RGB level and choose a step of 2, 4 or 8.",
+        "Look for a brighter square in the center. Try a larger step if the two levels look identical."
       ]
     },
     "audio-latency-test": {
@@ -2767,8 +2767,8 @@
       "description": "Detect OS dark mode preference, test CSS color-scheme support, and preview UI in both themes."
     },
     "inputLagTest": {
-      "title": "Display Input Lag & Latency Visualizer",
-      "description": "Visualize display pipeline processing delay and click-to-photon screen latency."
+      "title": "10-Trial Visual Reaction Test",
+      "description": "Track your responses over ten trials. Results include human reaction time and browser delays."
     },
     "ambientLightTest": {
       "title": "Ambient Light Sensor Test",
@@ -2914,15 +2914,15 @@
       "waitForGreen": "Wait for Green...",
       "clickNow": "CLICK NOW!",
       "tooEarly": "Too Early!",
-      "tooEarlyHint": "You clicked before the green stimulus appeared. Click to try again.",
+      "tooEarlyHint": "Wait for green. The next attempt starts automatically.",
       "trial": "Trial",
-      "avgTime": "Average Latency",
+      "avgTime": "Average response",
       "bestTime": "Fastest (Best)",
       "worstTime": "Slowest (Worst)",
       "stdDev": "Standard Deviation",
       "histogram": "Response Time Distribution",
       "reset": "Restart Test",
-      "browserNote": "Measures elapsed time from visual stimulus render to event dispatch across 10 trials.",
+      "browserNote": "Timing starts when the app requests green and includes display delay and your response. This cannot isolate hardware input lag.",
       "excellent": "Excellent",
       "good": "Good",
       "average": "Average",
@@ -3132,8 +3132,8 @@
       "description": "Detect Frame Rate Control (FRC) temporal dithering and high-frequency pixel shimmer that causes eye strain."
     },
     "hdrPeakBrightnessTest": {
-      "title": "HDR Peak Luminance & Highlight Clipping",
-      "description": "Identify hard-clipping thresholds and tone-mapping roll-off across 100 to 4,000 nits highlight patches."
+      "title": "RGB highlight separation",
+      "description": "Compare two gray levels. This pattern cannot measure HDR peak brightness in nits."
     },
     "audioLatencyTest": {
       "title": "Audio Hardware Pipeline & Buffer Latency",
@@ -5269,8 +5269,8 @@
         "description": "Pinpoint dead pixel coordinates and evaluate ISO 9241-307 warranty eligibility."
       },
       "oledBurnInCalculator": {
-        "title": "OLED Burn-in Risk Calculator",
-        "description": "Calculate OLED panel degradation probability and static HUD hazard hotspots."
+        "title": "OLED burn-in exposure calculator",
+        "description": "Compare static content exposure. Scores cannot predict burn-in probability or panel life."
       },
       "displayCertificate": {
         "title": "Display Inspection Certificate",
@@ -8044,7 +8044,7 @@
       "screen-flicker-test": "Flicker Test",
       "hdr-capability-test": "HDR Capability Test",
       "hdr-test": "HDR Visual Test",
-      "hdr-peak-brightness-test": "HDR Peak Brightness",
+      "hdr-peak-brightness-test": "RGB highlight separation",
       "color-gamut-test": "Color Gamut Test",
       "color-accuracy-test": "Color Accuracy Test",
       "color-temperature-test": "Color Temperature Test",
@@ -8070,7 +8070,7 @@
       "audio-sync-test": "Audio Sync Test",
       "network-speed-test": "Internet Speed Test",
       "gamepad-test": "Gamepad Test",
-      "input-lag-test": "Input Lag Test",
+      "input-lag-test": "Visual Reaction Statistics",
       "vibration-test": "Vibration Test",
       "inspection-laptop": "Laptop Display Inspection",
       "inspection-oled": "OLED Display Inspection",

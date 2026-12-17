@@ -1,3 +1,5 @@
+import {labTools} from "@/data/lab";
+import { testPath } from "@/data/testPath";
 import { getTranslations } from "next-intl/server";
 import { setRequestLocale } from "next-intl/server";
 import { Metadata } from "next";
@@ -65,17 +67,8 @@ export default async function TestsPage({ params }: { params: Promise<{ locale: 
           }
         }
 
-        const toolIds = [
-          "screen-recorder",
-          "dpi-calculator",
-          "dead-pixel-mapper",
-          "oled-burn-in-calculator",
-          "display-certificate",
-          "osd-calibration-guide"
-        ];
-        const isTool = toolIds.includes(test.id);
         return {
-          href: isTool ? `/tools/${test.id}` : `/tests/${test.id}`,
+          href: testPath(test.id),
           title,
           description
         };
@@ -91,7 +84,8 @@ export default async function TestsPage({ params }: { params: Promise<{ locale: 
     mapTestsToI18n("motion", "categories.motionPerformance"),
     mapTestsToI18n("capabilities", "categories.displayCapabilities"),
     mapTestsToI18n("advanced", "categories.advancedDisplay"),
-    mapTestsToI18n("deviceInput", "categories.deviceInput")
+    mapTestsToI18n("deviceInput", "categories.deviceInput"),
+    {id:"lab", title:tHome("allTestsCategories.lab"),tests:labTools}
   ];
 
   return (

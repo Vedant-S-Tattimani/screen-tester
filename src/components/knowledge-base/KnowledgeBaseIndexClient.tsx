@@ -1,5 +1,6 @@
 "use client";
 
+import { testPath } from "@/data/testPath";
 import { useState, useMemo } from "react";
 import { Link } from "@/i18n/routing";
 import { useLocale } from "next-intl";
@@ -242,7 +243,7 @@ export function KnowledgeBaseIndexClient({
 
                       {article.relatedTestIds.length > 0 && (
                         <Link
-                          href={`/tests/${article.relatedTestIds[0]}`}
+                          href={testPath(article.relatedTestIds[0])}
                           className="text-[11px] text-gray-500 hover:text-gray-900 font-medium flex items-center gap-1"
                           title="Jump directly to interactive test"
                         >

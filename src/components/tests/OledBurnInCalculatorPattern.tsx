@@ -86,27 +86,22 @@ export function OledBurnInCalculatorPattern({ testId }: { testId?: string }) {
     const annualStaticHours = staticHoursPerDay * 365;
     const annualStressLoad = (annualStaticHours * brightnessStress) / (panel.resilienceFactor * protectionFactor);
 
-    // Risk calculation at 1, 3, 5 years (%)
-    const risk1Year = Math.min(99, Math.round(annualStressLoad / 45));
-    const risk3Years = Math.min(99, Math.round((annualStressLoad * 3) / 45));
-    const risk5Years = Math.min(99, Math.round((annualStressLoad * 5) / 45));
-
-    // Estimated cumulative hours before noticeable burn-in
-    const baseLifeHours = 28000 * panel.resilienceFactor * (protectionFactor / 1.5);
-    const estimatedHoursToBurnIn = Math.round(baseLifeHours / brightnessStress);
-    const estimatedYears = (estimatedHoursToBurnIn / (dailyHours * 365)).toFixed(1);
+    // Relative exposure scores after 1, 3 and 5 years
+    const risk1Year = Math.min(100, Math.round(annualStressLoad / 45));
+    const risk3Years = Math.min(100, Math.round((annualStressLoad * 3) / 45));
+    const risk5Years = Math.min(100, Math.round((annualStressLoad * 5) / 45));
 
     // Grade rating
-    let grade = "Grade A+ (Ultra Low Risk)";
+    let grade = "Very low exposure";
     let gradeColor = "text-emerald-700 bg-emerald-50 border-emerald-200";
     if (risk3Years > 40) {
-      grade = "Grade D (High Risk)";
+      grade = "High exposure";
       gradeColor = "text-rose-700 bg-rose-50 border-rose-200";
     } else if (risk3Years > 25) {
-      grade = "Grade C (Moderate Attention Needed)";
+      grade = "Moderate exposure";
       gradeColor = "text-amber-700 bg-amber-50 border-amber-200";
     } else if (risk3Years > 12) {
-      grade = "Grade B (Low Risk)";
+      grade = "Low exposure";
       gradeColor = "text-blue-700 bg-blue-50 border-blue-200";
     }
 
@@ -115,8 +110,6 @@ export function OledBurnInCalculatorPattern({ testId }: { testId?: string }) {
       risk1Year,
       risk3Years,
       risk5Years,
-      estimatedHoursToBurnIn,
-      estimatedYears,
       grade,
       gradeColor
     };
@@ -140,11 +133,11 @@ export function OledBurnInCalculatorPattern({ testId }: { testId?: string }) {
         <div className="flex items-center gap-2">
           <Flame className="w-4 h-4 text-orange-600" />
           <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-gray-900">
-            OLED &amp; QD-OLED Burn-in Risk &amp; Longevity Calculator
+            OLED static content exposure
           </h3>
         </div>
         <span className="text-xs font-mono text-gray-500">
-          Actuarial Model v2.4
+          Illustrative model
         </span>
       </div>
 
@@ -296,32 +289,32 @@ export function OledBurnInCalculatorPattern({ testId }: { testId?: string }) {
             {/* Overall Rating Box */}
             <div className={`p-5 rounded-2xl border ${metrics.gradeColor} space-y-2`}>
               <span className="text-[10px] font-mono uppercase tracking-wider font-bold block opacity-75">
-                Panel Longevity Forecast
+                Relative exposure over three years
               </span>
               <h4 className="text-lg font-bold tracking-tight">{metrics.grade}</h4>
               <p className="text-xs leading-relaxed opacity-90">
-                Under your current workflow, your display is projected to operate for approximately <strong>{metrics.estimatedYears} years</strong> (~{metrics.estimatedHoursToBurnIn.toLocaleString()} hours) before uneven subpixel aging becomes visually perceptible.
+                Compare scenarios using the same settings. This model weights static hours by brightness, panel type and protection settings. It cannot predict panel life or burn-in probability.
               </p>
             </div>
 
             {/* Risk Probability Timeline */}
             <div className="p-5 rounded-xl border border-gray-200 bg-white space-y-3 shadow-2xs">
               <h4 className="text-xs font-mono font-bold uppercase text-gray-800">
-                {t.has("timelineTitle") ? t("timelineTitle") : "Burn-In Probability Timeline"}
+                Relative exposure score
               </h4>
 
               <div className="space-y-3">
                 <div className="space-y-1">
                   <div className="flex justify-between text-xs">
                     <span className="font-medium text-gray-700">1 Year of Ownership</span>
-                    <span className="font-mono font-bold text-gray-900">{metrics.risk1Year}% risk</span>
+                    <span className="font-mono font-bold text-gray-900">{metrics.risk1Year} / 100</span>
                   </div>
                   <div className="h-2 rounded-full bg-gray-100 overflow-hidden">
                     <div 
                       className={`h-full rounded-full transition-all duration-300 ${
                         metrics.risk1Year > 50 ? "bg-rose-500" : "bg-blue-600"
                       }`}
-                      style={{ width: `${Math.max(4, metrics.risk1Year)}%` }}
+                      style={{ width: `${Math.max(0, metrics.risk1Year)}%` }}
                     />
                   </div>
                 </div>
@@ -329,14 +322,14 @@ export function OledBurnInCalculatorPattern({ testId }: { testId?: string }) {
                 <div className="space-y-1">
                   <div className="flex justify-between text-xs">
                     <span className="font-medium text-gray-700">3 Years of Ownership</span>
-                    <span className="font-mono font-bold text-gray-900">{metrics.risk3Years}% risk</span>
+                    <span className="font-mono font-bold text-gray-900">{metrics.risk3Years} / 100</span>
                   </div>
                   <div className="h-2 rounded-full bg-gray-100 overflow-hidden">
                     <div 
                       className={`h-full rounded-full transition-all duration-300 ${
                         metrics.risk3Years > 50 ? "bg-rose-500" : "bg-blue-600"
                       }`}
-                      style={{ width: `${Math.max(4, metrics.risk3Years)}%` }}
+                      style={{ width: `${Math.max(0, metrics.risk3Years)}%` }}
                     />
                   </div>
                 </div>
@@ -344,14 +337,14 @@ export function OledBurnInCalculatorPattern({ testId }: { testId?: string }) {
                 <div className="space-y-1">
                   <div className="flex justify-between text-xs">
                     <span className="font-medium text-gray-700">5 Years of Ownership</span>
-                    <span className="font-mono font-bold text-gray-900">{metrics.risk5Years}% risk</span>
+                    <span className="font-mono font-bold text-gray-900">{metrics.risk5Years} / 100</span>
                   </div>
                   <div className="h-2 rounded-full bg-gray-100 overflow-hidden">
                     <div 
                       className={`h-full rounded-full transition-all duration-300 ${
                         metrics.risk5Years > 50 ? "bg-rose-500" : "bg-blue-600"
                       }`}
-                      style={{ width: `${Math.max(4, metrics.risk5Years)}%` }}
+                      style={{ width: `${Math.max(0, metrics.risk5Years)}%` }}
                     />
                   </div>
                 </div>

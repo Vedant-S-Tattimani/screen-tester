@@ -84,8 +84,8 @@ export function ColorBlindnessPattern({ testId = "color-blindness-test" }: Color
                       key={i}
                       className="rounded-full"
                       style={{
-                        width: `${3 + Math.random() * 3}px`,
-                        height: `${3 + Math.random() * 3}px`,
+                        width: `${3 + (i * 7 + plate) % 4}px`,
+                        height: `${3 + (i * 7 + plate) % 4}px`,
                         margin: "1px",
                         backgroundColor: isNumber
                           ? (plate === 0 ? "#B74438" : plate === 1 ? "#C7553B" : "#5D9E47")

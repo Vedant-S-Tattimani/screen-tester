@@ -51,7 +51,7 @@ export default async function ColorTest({
         ) : undefined
       }
     >
-      <SolidPattern colors={COLORS} />
+      <SolidPattern testId="color-test" colors={COLORS} />
     </TestWrapper>
   );
 }

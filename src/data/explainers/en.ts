@@ -911,37 +911,14 @@ export const EN_EXPLAINERS: Record<string, ExplainerData> = {
 },
 
   "input-lag-test": {
-    "overview": "The Input Lag Visualizer provides a statistical 10-trial reaction and pipeline latency benchmark. It measures the delta between a randomized visual stimulus and the registration of your mouse click or keyboard actuation, graphing average, standard deviation, and a response distribution histogram.",
+    "overview": "Respond to ten green cues. The timer starts when the app requests each color change and stops when it receives your input.",
     "whatToLookFor": [
-        {
-            "label": "Visual Stimulus Reaction Time",
-            "description": "Measures elapsed milliseconds from the exact frame of color shift to your pointer click."
-        },
-        {
-            "label": "Statistical Consistency (Std Dev)",
-            "description": "Low standard deviation (< 25ms) indicates consistent perceptual and hardware pipeline timing."
-        },
-        {
-            "label": "Outlier Spikes & False Starts",
-            "description": "Detects preemptive clicks made before the green visual trigger appears."
-        },
-        {
-            "label": "Distribution Histogram",
-            "description": "Visualizes latency clustering to distinguish biological reaction from system queuing delays."
-        }
+      {"label":"Consistency","description":"Compare the fastest and slowest trials. Smaller standard deviations mean your results were closer together."},
+      {"label":"False starts","description":"An early press restarts the wait without recording a time."}
     ],
-    "canObserve": [
-        "High-resolution millisecond timestamps via performance.now() from stimulus render to event dispatch",
-        "Statistical metrics: Average, Best (fastest), Worst (slowest), and Standard Deviation across 10 trials",
-        "Real-time visual state machine preventing false clicks",
-        "Response time histogram mapping latency buckets"
-    ],
-    "cannotMeasure": [
-        "Isolated optical photodiode click-to-photon latency without external hardware probes (e.g., LDAT)",
-        "Internal USB polling micro-intervals separate from OS interrupt scheduling",
-        "Physical monitor overdrive response time"
-    ],
-    "interpretation": "A combined human reaction plus display pipeline score of 180ms to 240ms is typical for high-refresh gaming setups. Scores above 300ms suggest display post-processing lag (Game Mode disabled) or higher input latency.",
+    "canObserve": ["Response times for individual trials", "Average, best, worst and standard deviation"],
+    "cannotMeasure": ["Hardware input lag in isolation", "The instant your display emitted light"],
+    "interpretation": "Use the same device and input method between runs. Attention, display timing and browser scheduling can all affect the results.",
     "nextSteps": {
         "text": "Check your display's actual hardware refresh rate and frame delivery pacing.",
         "actionLabel": "Launch Refresh Rate Test",

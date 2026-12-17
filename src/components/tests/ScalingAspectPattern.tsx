@@ -23,27 +23,27 @@ export function ScalingAspectPattern({ testId = "scaling-aspect-test" }: Scaling
     <div className={cn("relative w-full flex flex-col items-center", isFullscreen && "h-full")}>
       {/* Aspect Geometry Viewport */}
       <div className={cn(
-        "relative w-full bg-slate-950 overflow-hidden flex items-center justify-center p-6 select-none",
+        "relative w-full [container-type:size] bg-slate-950 overflow-hidden flex items-center justify-center p-6 select-none",
         isFullscreen 
           ? "h-full rounded-none border-none"
           : "aspect-video min-h-[460px] max-h-[75vh] rounded-2xl border border-slate-800 shadow-2xl"
       )}>
         
         {/* Concentric Precision Circles (Identifies Non-Uniform Horizontal/Vertical Stretching) */}
-        <div className="relative flex items-center justify-center pointer-events-none">
+        <div className="relative flex items-center justify-center pointer-events-none [--diameter:min(320px,84cqw,84cqh)]">
           {/* Circle 1 - Outer */}
-          <div className="w-[320px] h-[320px] rounded-full border-2 border-sky-400/60 flex items-center justify-center relative">
-            <span className="absolute top-2 text-[9px] font-mono text-sky-400 bg-slate-950/80 px-1.5 rounded-xs">
+          <div className="w-[var(--diameter)] aspect-square rounded-full border-2 border-sky-400/60 flex items-center justify-center relative">
+            <span className="absolute top-2 [@container(width<390px)]:hidden [@container(height<390px)]:hidden text-[9px] font-mono text-sky-400 bg-slate-950/80 px-1.5 rounded-xs">
               {t("320pxTrueCircle")}</span>
 
             {/* Circle 2 - Mid */}
-            <div className="w-[220px] h-[220px] rounded-full border border-emerald-400/70 flex items-center justify-center relative">
-              <span className="absolute top-2 text-[9px] font-mono text-emerald-400 bg-slate-950/80 px-1.5 rounded-xs">
+            <div className="w-[calc(var(--diameter)*0.6875)] aspect-square rounded-full border border-emerald-400/70 flex items-center justify-center relative">
+              <span className="absolute top-2 [@container(width<390px)]:hidden [@container(height<390px)]:hidden text-[9px] font-mono text-emerald-400 bg-slate-950/80 px-1.5 rounded-xs">
                 {t("220pxTrueCircle")}</span>
 
               {/* Circle 3 - Inner */}
-              <div className="w-[120px] h-[120px] rounded-full border-2 border-amber-400/80 flex items-center justify-center relative">
-                <span className="absolute top-2 text-[8px] font-mono text-amber-400 bg-slate-950/80 px-1 rounded-xs">
+              <div className="w-[calc(var(--diameter)*0.375)] aspect-square rounded-full border-2 border-amber-400/80 flex items-center justify-center relative">
+                <span className="absolute top-2 [@container(width<390px)]:hidden [@container(height<390px)]:hidden text-[8px] font-mono text-amber-400 bg-slate-950/80 px-1 rounded-xs">
                   {t("120px")}</span>
 
                 {/* Center Reticle */}
@@ -53,15 +53,15 @@ export function ScalingAspectPattern({ testId = "scaling-aspect-test" }: Scaling
           </div>
 
           {/* Cross Axes with Pixel Inch Rulers */}
-          <div className="absolute w-[440px] h-px bg-slate-600/60 flex justify-between px-2 text-[9px] font-mono text-slate-400">
-            <span>{t("220px")}</span>
-            <span className="font-bold text-sky-400">{t("horizontalAxis")}</span>
-            <span>{t("220px_1")}</span>
+          <div className="absolute w-[min(440px,96cqw)] h-px bg-slate-600/60 flex justify-between px-2 text-[9px] font-mono text-slate-400">
+            <span className="hidden [@container(width>=460px)]:inline">{t("220px")}</span>
+            <span className="absolute -top-5 left-1/2 -translate-x-1/2 whitespace-nowrap font-bold text-sky-400">{t("horizontalAxis")}</span>
+            <span className="hidden [@container(width>=460px)]:inline">{t("220px_1")}</span>
           </div>
-          <div className="absolute h-[380px] w-px bg-slate-600/60 flex flex-col justify-between py-2 text-[9px] font-mono text-slate-400 items-center">
-            <span>{t("190px")}</span>
-            <span className="font-bold text-sky-400 -rotate-90">{t("verticalAxis")}</span>
-            <span>{t("190px_1")}</span>
+          <div className="absolute h-[min(380px,96cqh)] w-px bg-slate-600/60 flex flex-col justify-between py-2 text-[9px] font-mono text-slate-400 items-center">
+            <span className="hidden [@container(height>=396px)]:inline">{t("190px")}</span>
+            <span className="absolute top-1/2 -translate-y-1/2 -left-5 whitespace-nowrap font-bold text-sky-400 [writing-mode:vertical-rl] rotate-180">{t("verticalAxis")}</span>
+            <span className="hidden [@container(height>=396px)]:inline">{t("190px_1")}</span>
           </div>
         </div>
 
@@ -79,7 +79,7 @@ export function ScalingAspectPattern({ testId = "scaling-aspect-test" }: Scaling
         {(activeFrame === "all" || activeFrame === "4-3") && (
           <div
             className="absolute border border-dashed border-rose-500/70 pointer-events-none flex items-start justify-start p-1.5"
-            style={{ width: "min(90%, 540px)", aspectRatio: "4/3" }}
+            style={{ width: "min(90%, 540px, 120cqh)", aspectRatio: "4/3" }}
           >
             <span className="text-[9px] font-mono font-bold text-rose-400 bg-slate-900/90 px-1 rounded-xs">
               {t("43LegacyStandard")}</span>
@@ -89,7 +89,7 @@ export function ScalingAspectPattern({ testId = "scaling-aspect-test" }: Scaling
         {(activeFrame === "all" || activeFrame === "16-10") && (
           <div
             className="absolute border border-dashed border-amber-400/70 pointer-events-none flex items-start justify-end p-1.5"
-            style={{ width: "min(92%, 640px)", aspectRatio: "16/10" }}
+            style={{ width: "min(92%, 640px, 144cqh)", aspectRatio: "16/10" }}
           >
             <span className="text-[9px] font-mono font-bold text-amber-400 bg-slate-900/90 px-1 rounded-xs">
               {t("1610LaptopProductivity")}</span>
@@ -99,7 +99,7 @@ export function ScalingAspectPattern({ testId = "scaling-aspect-test" }: Scaling
         {(activeFrame === "all" || activeFrame === "16-9") && (
           <div
             className="absolute border-2 border-emerald-400/80 pointer-events-none flex items-end justify-start p-1.5"
-            style={{ width: "min(95%, 720px)", aspectRatio: "16/9" }}
+            style={{ width: "min(95%, 720px, 160cqh)", aspectRatio: "16/9" }}
           >
             <span className="text-[9px] font-mono font-bold text-emerald-400 bg-slate-900/90 px-1 rounded-xs">
               {t("169WidescreenStandard")}</span>
@@ -109,7 +109,7 @@ export function ScalingAspectPattern({ testId = "scaling-aspect-test" }: Scaling
         {(activeFrame === "all" || activeFrame === "21-9") && (
           <div
             className="absolute border border-dashed border-sky-400/80 pointer-events-none flex items-end justify-end p-1.5"
-            style={{ width: "min(98%, 820px)", aspectRatio: "21/9" }}
+            style={{ width: "min(98%, 820px, 210cqh)", aspectRatio: "21/9" }}
           >
             <span className="text-[9px] font-mono font-bold text-sky-400 bg-slate-900/90 px-1 rounded-xs">
               {t("219UltrawidePanoramic")}</span>

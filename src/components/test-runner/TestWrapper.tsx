@@ -1,5 +1,6 @@
 "use client";
 
+import { testPath } from "@/data/testPath";
 import { useState, useEffect, useRef, ReactNode, useCallback } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { Link, useRouter, usePathname } from "@/i18n/routing";
@@ -33,6 +34,18 @@ import { Wrench, ArrowRight, BookOpen, Maximize } from "lucide-react";
 import { PixelDefectOverlay } from "./PixelDefectOverlay";
 import { QueueDrawer } from "./QueueDrawer";
 import { cn } from "@/lib/utils";
+
+// These tests position a pattern or an input surface against the viewport.
+const surfaceTests = new Set([
+  "backlight-bleed-test", "black-level-test", "blooming-test", "bright-pixel-test",
+  "brightness-test", "burn-in-test", "color-accuracy-test", "color-banding-test",
+  "color-gamut-test", "color-test", "contrast-test", "custom-pattern", "dead-pixel-test",
+  "gamma-test", "ghosting-test", "grayscale-test", "motion-blur-test", "multi-touch-test",
+  "pixel-inversion-test", "reaction-time-test", "refresh-rate-test", "saturation-test",
+  "screen-flicker-test", "screen-tearing-test", "sharpness-test", "solid-color-test",
+  "stuck-pixel-fixer", "stuck-pixel-test", "text-clarity-test", "touch-screen-test",
+  "uniformity-test", "viewing-angle-test", "white-level-test",
+]);
 
 interface TestWrapperProps {
   title: string;
@@ -265,7 +278,7 @@ export function TestWrapper({ title, description, instructions, children, testId
 
   const goNextInWorkflow = useCallback(() => {
     if (hasNextInWorkflow) {
-      const isCurrentlyFs = isFullscreen || (typeof document !== "undefined" && document.fullscreenElement !== null);
+      const isCurrentlyFs = isFullscreen || (typeof document !== "undefined" && !!document.fullscreenElement);
       if (isCurrentlyFs) {
         safeSessionSet(STORAGE_KEY_FULLSCREEN, true);
         if (!document.fullscreenElement && viewportRef.current?.requestFullscreen) {
@@ -291,7 +304,7 @@ export function TestWrapper({ title, description, instructions, children, testId
 
   const goPrevInWorkflow = useCallback(() => {
     if (hasPrevInWorkflow) {
-      const isCurrentlyFs = isFullscreen || (typeof document !== "undefined" && document.fullscreenElement !== null);
+      const isCurrentlyFs = isFullscreen || (typeof document !== "undefined" && !!document.fullscreenElement);
       if (isCurrentlyFs) {
         safeSessionSet(STORAGE_KEY_FULLSCREEN, true);
         if (!document.fullscreenElement && viewportRef.current?.requestFullscreen) {
@@ -331,7 +344,7 @@ export function TestWrapper({ title, description, instructions, children, testId
 
   const skipTestInWorkflow = useCallback(() => {
     if (hasNextInWorkflow) {
-      const isCurrentlyFs = isFullscreen || (typeof document !== "undefined" && document.fullscreenElement !== null);
+      const isCurrentlyFs = isFullscreen || (typeof document !== "undefined" && !!document.fullscreenElement);
       if (isCurrentlyFs) {
         safeSessionSet(STORAGE_KEY_FULLSCREEN, true);
         if (!document.fullscreenElement && viewportRef.current?.requestFullscreen) {
@@ -383,30 +396,28 @@ export function TestWrapper({ title, description, instructions, children, testId
   const resetTest = useCallback(() => navHandlers.current.reset?.(), []);
 
   const toggleFullscreen = useCallback(() => {
-    if (!document.fullscreenElement) {
-      const root = document.documentElement;
-      const req = root.requestFullscreen ? root.requestFullscreen() : viewportRef.current?.requestFullscreen();
-      req?.then(() => {
-        setIsFullscreen(true);
-        safeSessionSet(STORAGE_KEY_FULLSCREEN, true);
-      }).catch(() => {
-        viewportRef.current?.requestFullscreen?.().then(() => {
-          setIsFullscreen(true);
-          safeSessionSet(STORAGE_KEY_FULLSCREEN, true);
-        }).catch(() => {});
-      });
-    } else if (document.fullscreenElement) {
+    if (isFullscreen || document.fullscreenElement) {
       safeSessionRemove(STORAGE_KEY_FULLSCREEN);
       setIsFullscreen(false);
-      if (document.exitFullscreen) {
-        document.exitFullscreen().catch(() => {});
-      }
+      if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+      return;
     }
-  }, []);
+    // Keep an in-page mode available when native fullscreen is unavailable.
+    setIsFullscreen(true);
+    safeSessionSet(STORAGE_KEY_FULLSCREEN, true);
+    document.documentElement.requestFullscreen?.().catch(() => {});
+  }, [isFullscreen]);
+
+  useEffect(() => {
+    if (!isFullscreen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = previous; };
+  }, [isFullscreen]);
 
   useEffect(() => {
     // Check fullscreen state on mount / route change
-    const isDocFs = typeof document !== "undefined" && document.fullscreenElement !== null;
+    const isDocFs = typeof document !== "undefined" && !!document.fullscreenElement;
     const shouldBeFs = safeSessionGet<boolean>(STORAGE_KEY_FULLSCREEN, false);
 
     if (isDocFs) {
@@ -424,7 +435,7 @@ export function TestWrapper({ title, description, instructions, children, testId
     }
 
     const handleFullscreenChange = () => {
-      const active = document.fullscreenElement !== null;
+      const active = !!document.fullscreenElement;
       setIsFullscreen(active);
       if (active) {
         safeSessionSet(STORAGE_KEY_FULLSCREEN, true);
@@ -450,25 +461,27 @@ export function TestWrapper({ title, description, instructions, children, testId
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       // Don't trigger shortcuts if user is typing in an input field
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) {
+      if (e.defaultPrevented || (e.target instanceof Element && e.target.closest('input,textarea,select,[contenteditable="true"]'))) {
         return;
       }
       
       if (e.key === 'Escape' && isFullscreen) {
-        document.exitFullscreen().catch(() => {});
+        toggleFullscreen();
       }
       else if (e.key === 'f' || e.key === 'F') toggleFullscreen();
       else if (e.key === 'ArrowRight') navigateNext();
       else if (e.key === 'ArrowLeft') navigatePrev();
       else if (e.key === 'r' || e.key === 'R') resetTest();
       else if (e.key === ' ') {
-        e.preventDefault(); // Prevent scrolling
-        setIsPaused(p => !p);
+        if (e.target instanceof Element && e.target.closest('button,[role="button"]')) return;
+        e.preventDefault();
+        if (testId && ["color-test","dead-pixel-test","bright-pixel-test","stuck-pixel-test"].includes(testId)) navigateNext();
+        else setIsPaused(p => !p);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isFullscreen, navigateNext, navigatePrev, resetTest, toggleFullscreen]);
+  }, [isFullscreen, navigateNext, navigatePrev, resetTest, toggleFullscreen, testId]);
 
   return (
     <TestContext.Provider value={{ 
@@ -521,33 +534,33 @@ export function TestWrapper({ title, description, instructions, children, testId
       )}
       <div className={cn(
         "flex flex-col w-full transition-all duration-300",
-        isFullscreen ? "h-screen w-screen overflow-hidden bg-black fixed inset-0 z-50" : "max-w-7xl mx-auto py-12 px-4 sm:px-6 flex-1 items-start"
+        isFullscreen ? "h-dvh w-full overflow-hidden bg-black fixed inset-0 z-50" : "max-w-7xl mx-auto py-5 sm:py-8 lg:py-12 px-3 sm:px-6 flex-1 items-start"
       )}>
         
         {/* Header - Only visible when inline */}
         {!isFullscreen && (
-          <div className="w-full mb-8">
+          <div className="w-full mb-5 sm:mb-8">
             {testId && (
               <Breadcrumbs items={[
                 { label: tBreadcrumbs("tests"), href: "/tests" },
-                { label: title, href: `/tests/${testId}` }
+                { label: title, href: testPath(testId) }
               ]} />
             )}
             
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mt-4">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mt-4">
               <div>
-                <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">{title}</h1>
-                <div className="text-lg text-muted-foreground mt-2 max-w-3xl">
+                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground">{title}</h1>
+                <div className="text-sm sm:text-base lg:text-lg text-muted-foreground mt-2 max-w-3xl">
                   {description}
                 </div>
               </div>
               
-              <div className="flex flex-wrap sm:flex-nowrap items-center sm:items-stretch gap-2.5 shrink-0 self-start md:self-end">
+              <div className="flex flex-wrap items-center sm:items-stretch gap-2.5 max-w-full self-start lg:self-end lg:max-w-[48%]">
                 {/* Dedicated Fullscreen Trigger beside Queue Sequence */}
                 <button
                   type="button"
                   onClick={toggleFullscreen}
-                  className="flex items-center justify-center gap-2 px-4 py-2.5 sm:py-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl shadow-xs border border-slate-700/80 transition-all text-xs font-semibold hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                  className="flex min-h-11 items-center justify-center gap-2 px-4 py-2.5 sm:py-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl shadow-xs border border-slate-700/80 transition-all text-xs font-semibold hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
                   title="Toggle Fullscreen Mode [F]"
                   aria-label="Toggle Fullscreen Mode"
                 >
@@ -558,7 +571,7 @@ export function TestWrapper({ title, description, instructions, children, testId
                 </button>
 
                 {workflowIndex !== -1 && (
-                  <div className="bg-muted/40 rounded-xl p-3 border border-border/60 text-right min-w-[210px]">
+                  <div className="bg-muted/40 rounded-xl p-3 border border-border/60 text-right flex-1 min-w-[min(100%,210px)]">
                     <div className="flex items-center justify-between gap-3 mb-1">
                       <span className="text-[10px] uppercase tracking-widest text-muted-foreground font-semibold font-mono">
                         {isAutoTest ? "Guided Auto Test" : (t.has("queue.sequenceLabel") ? t("queue.sequenceLabel") : "Queue Sequence")}
@@ -594,7 +607,7 @@ export function TestWrapper({ title, description, instructions, children, testId
           className={cn(
             "w-full flex flex-col transition-all",
             isFullscreen 
-              ? "fixed inset-0 h-screen w-screen bg-black z-50 overflow-hidden" 
+              ? "fixed inset-0 h-dvh w-full bg-black z-50 overflow-hidden"
               : "relative"
           )}
         >
@@ -602,12 +615,14 @@ export function TestWrapper({ title, description, instructions, children, testId
           <div 
             id="test-viewport"
             ref={viewportRef}
+            data-test={testId}
+            data-layout={testId && surfaceTests.has(testId) ? "surface" : "content"}
             data-fullscreen={isFullscreen ? "true" : "false"}
             className={cn(
-              "relative w-full bg-black overflow-hidden select-none transition-all",
+              "relative w-full min-w-0 select-none",
               isFullscreen 
-                ? "flex-1 h-full w-full rounded-none border-none flex flex-col" 
-                : "aspect-video rounded-xl border border-gray-200/90 shadow-sm min-h-[420px] sm:min-h-[500px]"
+                ? "flex-1 min-h-0 h-full w-full rounded-none border-none"
+                : "rounded-xl border border-gray-200/90 shadow-sm"
             )}
           >
             {/* Guided Auto Test Top Banner */}
@@ -616,7 +631,7 @@ export function TestWrapper({ title, description, instructions, children, testId
                 data-control-bar="true"
                 className="absolute top-3 sm:top-4 left-1/2 -translate-x-1/2 w-[calc(100vw-1.5rem)] max-w-2xl bg-black/85 backdrop-blur-md text-white px-4 py-3 rounded-2xl border border-white/20 shadow-2xl z-40 animate-fade-in flex flex-col gap-2 pointer-events-auto"
               >
-                <div className="flex items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping" />
                     <span className="text-xs font-mono font-bold tracking-wider text-amber-300 uppercase">
@@ -627,7 +642,7 @@ export function TestWrapper({ title, description, instructions, children, testId
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex flex-wrap items-center gap-1.5">
                     <button
                       type="button"
                       onClick={toggleAutoTestPause}
@@ -685,6 +700,12 @@ export function TestWrapper({ title, description, instructions, children, testId
               </div>
             )}
 
+            {isFullscreen && (
+              <button onClick={toggleFullscreen} aria-label="Exit fullscreen"
+                className="fullscreen-exit fixed top-2 right-2 z-[80] grid size-11 place-items-center rounded-full bg-black/70 text-xl text-white">
+                ×
+              </button>
+            )}
             {children}
             {/* New container inside viewport for fullscreen overlays (e.g. TestControlBar) */}
             <div id="test-fullscreen-overlay-container" className="pointer-events-none absolute inset-0 z-50"></div>
@@ -699,10 +720,11 @@ export function TestWrapper({ title, description, instructions, children, testId
             )}
           </div>
 
-          {/* Dedicated container for controls (always outside fullscreen viewport) */}
-          {!isFullscreen && (
-            <div id="test-controls-container" className="flex flex-col items-center w-full z-10 px-2 sm:px-4 mt-2 sm:mt-4 mb-8 sm:mb-12 empty:hidden" />
-          )}
+          {/* Preserve the portal target when switching between inline and fullscreen. */}
+          <div
+            id="test-controls-container"
+            className={isFullscreen ? "hidden" : "flex flex-col items-center w-full z-10 sm:px-4 mt-3 sm:mt-4 mb-5 sm:mb-12 empty:hidden"}
+          />
 
           {/* Optional Extended Tool / Generator Controls (only when inline) */}
           {!isFullscreen && extraControls && (
@@ -714,11 +736,11 @@ export function TestWrapper({ title, description, instructions, children, testId
 
         {/* Educational Content - Only visible when inline */}
         {!isFullscreen && instructions && (
-          <div className="w-full mt-16 max-w-4xl">
+          <div className="w-full mt-8 sm:mt-16 max-w-4xl">
             <h2 className="text-2xl font-bold tracking-tight text-foreground mb-6">
               {t("howToTest")}
             </h2>
-            <div className="prose prose-neutral dark:prose-invert max-w-none text-muted-foreground text-lg leading-relaxed space-y-4">
+            <div className="prose prose-neutral dark:prose-invert max-w-none text-muted-foreground text-base sm:text-lg leading-relaxed space-y-4">
               {instructions}
             </div>
           </div>

@@ -343,7 +343,7 @@ export function TestControlBar({ children, testId, title }: TestControlBarProps)
         className={cn(
           "transition-all duration-300 ease-out select-none flex flex-col gap-2",
           isFullscreen 
-            ? "dark fixed bottom-3 sm:bottom-6 left-1/2 -translate-x-1/2 px-2 sm:px-4 w-[calc(100vw-1rem)] md:w-auto max-w-[96vw] z-50" 
+            ? "dark fixed bottom-[max(.75rem,env(safe-area-inset-bottom))] max-h-[75dvh] overflow-y-auto overscroll-contain left-1/2 -translate-x-1/2 px-2 sm:px-4 w-[calc(100vw-1rem)] md:w-auto max-w-[96vw] z-50"
             : "w-full",
           isFullscreen && !isControlsVisible 
             ? "opacity-0 pointer-events-none translate-y-8 scale-98" 
@@ -353,7 +353,7 @@ export function TestControlBar({ children, testId, title }: TestControlBarProps)
         {/* Observation Notes Bar (expandable or shown when note exists) */}
         {(showNotesInput || (observationNotes && observationNotes.trim().length > 0)) && (
           <div className={cn(
-            "w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs transition-all",
+            "w-full flex flex-wrap items-center gap-2 px-3 py-2 rounded-xl text-xs transition-all",
             isFullscreen 
               ? "bg-black/90 backdrop-blur-md border border-white/20 text-white shadow-xl" 
               : "bg-slate-50 border border-slate-200 text-slate-800"
@@ -380,7 +380,7 @@ export function TestControlBar({ children, testId, title }: TestControlBarProps)
               onChange={(e) => setObservationNotes(e.target.value)}
               placeholder={t("observationPlaceholder")}
               className={cn(
-                "flex-1 bg-transparent border-none outline-hidden text-xs",
+                "flex-1 min-w-24 bg-transparent border-none outline-hidden text-xs",
                 isFullscreen ? "text-white placeholder-white/40" : "text-slate-900 placeholder-slate-400"
               )}
             />
@@ -396,25 +396,25 @@ export function TestControlBar({ children, testId, title }: TestControlBarProps)
 
         {/* Main Bar Controls */}
         <div className={cn(
-          "flex flex-wrap items-center justify-between gap-2 sm:gap-3 w-full max-h-[80vh] overflow-y-auto sm:overflow-visible no-scrollbar",
+          "flex flex-wrap items-center justify-between gap-2 sm:gap-3 w-full min-w-0",
           isFullscreen 
             ? "dark bg-black/90 backdrop-blur-md px-3 py-2 sm:px-4 sm:py-2.5 rounded-2xl shadow-2xl border border-white/20 text-white" 
             : "bg-white border border-gray-200/90 rounded-xl px-4 py-2.5 sm:py-3 shadow-xs text-gray-900"
         )}>
           
           {/* Custom Test Controls */}
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3 w-full md:w-auto">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 w-full md:w-auto max-w-full">
             {children && (
               <>
                 <div className={cn(
-                  "flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider shrink-0 font-mono",
+                  "hidden md:flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider shrink-0 font-mono",
                   isFullscreen ? "text-amber-300" : "text-amber-600 dark:text-amber-400"
                 )}>
                   <Settings2 className="w-3.5 h-3.5" />
-                  <span className="hidden xs:inline">{t("controlsLabel")}</span>
+                  <span className="hidden lg:inline">{t("controlsLabel")}</span>
                 </div>
                 <div className={cn("h-4 w-px hidden md:block", isFullscreen ? "bg-white/20" : "bg-border/60")} />
-                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 max-w-full">
+                <div className="pattern-controls flex flex-wrap items-center gap-1.5 sm:gap-2 max-w-full">
                   {children}
                 </div>
               </>
@@ -437,7 +437,7 @@ export function TestControlBar({ children, testId, title }: TestControlBarProps)
                   title={isPixelTest ? "Click/tap approximate position of suspicious pixel" : t("markDefectTitle")}
                 >
                   <span className="text-[11px]">📍</span>
-                  <span className="hidden xs:inline">
+                  <span className="hidden lg:inline">
                     {isPixelToolActive ? t("markingActive") : (isPixelTest ? "Mark Pixel" : t("markDefect"))}
                   </span>
                   {pixelDefects && pixelDefects.length > 0 && (
@@ -451,7 +451,7 @@ export function TestControlBar({ children, testId, title }: TestControlBarProps)
           </div>
 
           {/* Global Controls & Workflow Navigation */}
-          <div className={cn("flex flex-wrap items-center gap-1.5 sm:gap-2 w-full md:w-auto justify-end", children ? "mt-1.5 md:mt-0" : "")}>
+          <div className={cn("flex flex-wrap items-center gap-1.5 sm:gap-2 w-full md:w-auto max-w-full justify-end", children ? "mt-1.5 md:mt-0" : "")}>
             
             {/* Observation Panel: Looks Normal / Needs Attention / Unsure */}
             {activeTestId && (
@@ -590,13 +590,13 @@ export function TestControlBar({ children, testId, title }: TestControlBarProps)
               {isFullscreen ? (
                 <>
                   <Minimize className="w-3.5 h-3.5" />
-                  <span className="hidden xs:inline">{t("exit")}</span>
+                  <span className="hidden lg:inline">{t("exit")}</span>
                   <kbd className="hidden sm:inline text-[10px] font-mono text-amber-300 font-bold ml-1">[F]</kbd>
                 </>
               ) : (
                 <>
                   <Maximize className="w-3.5 h-3.5" />
-                  <span className="hidden xs:inline">{t("fullscreen")}</span>
+                  <span className="hidden lg:inline">{t("fullscreen")}</span>
                   <kbd className="hidden sm:inline text-[10px] font-mono text-amber-500 font-bold ml-1">[F]</kbd>
                 </>
               )}

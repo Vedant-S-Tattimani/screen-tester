@@ -3,8 +3,6 @@ import { Metadata } from "next";
 import { TestWrapper } from "@/components/test-runner/TestWrapper";
 import { HdrPeakBrightnessPattern } from "@/components/tests/HdrPeakBrightnessPattern";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { FeatureExplainer } from "@/components/test-runner/FeatureExplainer";
-import { getFeatureExplainer, getExplainerLabels } from "@/data/explainers";
 
 export async function generateMetadata({
   params
@@ -24,8 +22,6 @@ export default async function HdrPeakBrightnessTestPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "TestPages.hdr-peak-brightness-test" });
-  const explainerData = getFeatureExplainer("hdr-peak-brightness-test", locale);
-  const explainerLabels = getExplainerLabels(locale);
 
   return (
     <TestWrapper
@@ -39,11 +35,7 @@ export default async function HdrPeakBrightnessTestPage({
           ))}
         </ul>
       }
-      educationalContent={
-        explainerData ? (
-          <FeatureExplainer data={explainerData} labels={explainerLabels} />
-        ) : undefined
-      }
+
     >
       <HdrPeakBrightnessPattern testId="hdr-peak-brightness-test" />
     </TestWrapper>

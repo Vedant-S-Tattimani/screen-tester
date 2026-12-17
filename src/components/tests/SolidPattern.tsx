@@ -162,15 +162,15 @@ export function SolidPattern({ colors, autoCycleInterval, testId }: SolidPattern
       
       <TestControlBar 
         testId={testId} 
-        title={testId === "bright-pixel-test" ? "Bright Pixel Test" : autoCycleInterval ? "Stuck Pixel Fixer" : "Dead & Stuck Pixel Inspection"}
+        title={testId === "color-test" ? "Color Test" : testId === "bright-pixel-test" ? "Bright Pixel Test" : testId === "stuck-pixel-test" ? "Stuck Pixel Test" : "Dead Pixel Test"}
       >
-        <div className="flex items-center flex-nowrap shrink-0 gap-1 sm:gap-2">
+        <div className="flex max-w-full flex-wrap items-center justify-center gap-1 sm:gap-2">
           <button 
             type="button"
             onClick={prevColor}
             aria-label={t("previousColorTitle")}
             title={t("previousColorLeftArrowTitle")}
-            className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center hover:bg-white/20 rounded-lg transition-colors text-amber-300 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-400 cursor-pointer shrink-0"
+            className="w-10 h-10 flex items-center justify-center hover:bg-white/20 rounded-lg transition-colors text-amber-300 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-400 cursor-pointer shrink-0"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -179,7 +179,7 @@ export function SolidPattern({ colors, autoCycleInterval, testId }: SolidPattern
             <button 
               type="button"
               onClick={() => setIsPaused(!isPaused)}
-              className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center hover:bg-white/20 rounded-lg transition-colors mx-0.5 text-amber-300 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-400 cursor-pointer shrink-0"
+              className="w-10 h-10 flex items-center justify-center hover:bg-white/20 rounded-lg transition-colors mx-0.5 text-amber-300 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-400 cursor-pointer shrink-0"
               aria-label={!isPaused ? "Pause auto-cycle" : "Play auto-cycle"}
             >
               {!isPaused ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
@@ -187,7 +187,7 @@ export function SolidPattern({ colors, autoCycleInterval, testId }: SolidPattern
           )}
 
           {/* Color Indicator Badge - Fixed width prevents horizontal shifting when cycling colors */}
-          <div className="flex items-center justify-between gap-1 sm:gap-2 px-2 sm:px-3 py-1 w-[142px] sm:w-[172px] rounded-xl bg-black/70 text-white border border-white/25 text-[11px] sm:text-xs font-mono shrink-0 shadow-sm select-none">
+          <div className="flex items-center justify-between gap-1 sm:gap-2 px-2 sm:px-3 py-1 w-[134px] sm:w-[172px] rounded-xl bg-black/70 text-white border border-white/25 text-[11px] sm:text-xs font-mono shrink-0 shadow-sm select-none">
             <span 
               className="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full border border-white/60 inline-block shrink-0 shadow-xs" 
               style={{ backgroundColor: currentColor.hex }}
@@ -200,8 +200,8 @@ export function SolidPattern({ colors, autoCycleInterval, testId }: SolidPattern
             </span>
           </div>
 
-          {/* Compact 8 color dots - clean shrink-0 flex without overflow scrollbar */}
-          <div className="flex gap-1 sm:gap-1.5 items-center px-0.5 sm:px-1 shrink-0">
+          {/* Wrap the swatches separately from the cycling controls */}
+          <div className="order-last flex flex-wrap justify-center gap-1.5 items-center w-full lg:w-auto py-1">
             {colorList.map((c, i) => (
               <button
                 type="button"
@@ -209,9 +209,10 @@ export function SolidPattern({ colors, autoCycleInterval, testId }: SolidPattern
                 onClick={() => setCurrentIndex(i)}
                 aria-label={`Switch to test color ${c.name}`}
                 title={`Switch to ${c.name} (${c.hex})`}
-                className={`w-3 h-3 sm:w-4 sm:h-4 rounded-full transition-all border border-white/40 cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-400 shrink-0 ${
-                  i === currentIndex ? "scale-125 ring-2 ring-amber-400 opacity-100 shadow-md" : "opacity-50 hover:opacity-100 hover:scale-110"
+                className={`size-6 rounded-full transition-all border border-gray-400 cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-400 shrink-0 ${
+                  i === currentIndex ? "ring-2 ring-amber-400 opacity-100 shadow-md" : "opacity-50 hover:opacity-100 hover:scale-110"
                 }`}
+                aria-pressed={i === currentIndex}
                 style={{ backgroundColor: c.hex }}
               />
             ))}
@@ -220,7 +221,7 @@ export function SolidPattern({ colors, autoCycleInterval, testId }: SolidPattern
           <button 
             type="button"
             onClick={nextColor}
-            className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center hover:bg-white/20 rounded-lg transition-colors text-amber-300 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-400 cursor-pointer shrink-0"
+            className="w-10 h-10 flex items-center justify-center hover:bg-white/20 rounded-lg transition-colors text-amber-300 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-400 cursor-pointer shrink-0"
             aria-label={t("nextColorTitle")}
             title={t("nextColorRightArrowTitle")}
           >

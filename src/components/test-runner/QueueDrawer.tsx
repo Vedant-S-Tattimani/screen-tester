@@ -1,5 +1,6 @@
 "use client";
 
+import { testPath } from "@/data/testPath";
 import { useState, useEffect } from "react";
 import { useRouter } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
@@ -109,7 +110,7 @@ export function QueueDrawer({
 
   const handleAdd = () => {
     if (!selectedToAdd) return;
-    const pathToAdd = `/tests/${selectedToAdd}`;
+    const pathToAdd = testPath(selectedToAdd);
     if (!currentSequence.includes(pathToAdd)) {
       const newSeq = [...currentSequence, pathToAdd];
       setLocalSequence(newSeq);

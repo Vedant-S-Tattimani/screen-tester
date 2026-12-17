@@ -46,7 +46,7 @@
       "contrast": "Kontrast",
       "ghosting": "Ghosting-Test",
       "refreshRate": "Bildwiederholraten-Test",
-      "viewAllTests": "Alle 82 Tests anzeigen",
+      "viewAllTests": "Alle Tests anzeigen",
       "troubleshootInspect": "Fehlersuche & Inspektion",
       "diagnoseProblem": "Problem Diagnostizieren",
       "wizardBadge": "ASSISTENT",
@@ -216,10 +216,11 @@
     "step3Desc": "Dunkeln Sie den Raum bei Lichthöfen und Kontrastchecks ab. Betrachten Sie das Display frontal sowie aus seitlichen Winkeln.",
     "allTestsTitle": "ALLE BILDSCHIRMTESTS",
     "allTestsSubtitle": "Entdecken Sie alle verfügbaren Tests zur Überprüfung Ihres Displays.",
-    "allTestsSearchPlaceholder": "35 Monitortests durchsuchen...",
+    "allTestsSearchPlaceholder": "104 Monitortests durchsuchen...",
     "allTestsFilterAll": "Alle Tests",
-    "allTestsCount": "35 Tests",
+    "allTestsCount": "104 Tests",
     "allTestsCategories": {
+      "lab": "Eingabetests und Rechner",
       "deadPixelsDefects": "Pixelfehler & Panel-Defekte",
       "colorGamut": "Farbe & Farbraum-Kalibrierung",
       "brightnessContrast": "Helligkeit, Kontrast & Verläufe",
@@ -972,10 +973,10 @@
       ]
     },
     "input-lag-test": {
-      "title": "Display-Input-Lag & Latenz-Visualisierer",
-      "metaTitle": "Eingabeverzögerung & Click-to-Photon-Test",
-      "description": "Visualisieren Sie Bildverarbeitungsverzögerungen und Click-to-Photon-Latenzen.",
-      "metaDescription": "Messen Sie die Eingabeverzögerung und Click-to-Photon-Latenz. 10-Versuchs-Reaktionstest mit Histogramm und Statistik.",
+      "title": "Visueller Reaktionstest mit 10 Versuchen",
+      "metaTitle": "Visueller Reaktionstest mit 10 Versuchen",
+      "description": "Die Zeit umfasst deine Reaktion und Verzögerungen im Browser. Die reine Hardwarelatenz lässt sich damit nicht messen.",
+      "metaDescription": "Die Zeit umfasst deine Reaktion und Verzögerungen im Browser. Die reine Hardwarelatenz lässt sich damit nicht messen.",
       "instructions": [
         "<strong>Bedienung:</strong> Wechseln Sie die Testfarben mit <kbd class=\"px-1 bg-background border border-border rounded\">Leertaste</kbd> oder <kbd class=\"px-1 bg-background border border-border rounded\">→</kbd>.",
         "Die visuelle Verzögerung zwischen Klick und Bildschirmreaktion wird erfasst."
@@ -1049,14 +1050,14 @@
       ]
     },
     "oled-burn-in-calculator": {
-      "title": "OLED-Einbrennrisiko- & Lebensdauer-Rechner",
-      "description": "Berechnen Sie die Wahrscheinlichkeit von Einbrenneffekten und statische Gefahrenzonen bei OLED & QD-OLED.",
-      "metaTitle": "OLED & QD-OLED Einbrennrisiko-Rechner - Lebensdauer-Schätzung",
-      "metaDescription": "Schätzen Sie die Lebensdauer und das Einbrennrisiko von OLED- und QD-OLED-Monitoren.",
+      "title": "OLED-Belastungsrechner",
+      "description": "Vergleiche statische Inhalte. Der Wert sagt weder Einbrennrisiko noch Lebensdauer voraus.",
+      "metaTitle": "OLED-Belastungsrechner",
+      "metaDescription": "Vergleiche statische Inhalte. Der Wert sagt weder Einbrennrisiko noch Lebensdauer voraus.",
       "instructions": [
         "Wählen Sie Ihre OLED-Generation (WOLED MLA, QD-OLED Gen 3, AMOLED).",
         "Geben Sie tägliche Nutzungsstunden, statischen UI-Anteil und Helligkeit ein.",
-        "Prüfen Sie den Risikoverlauf und Empfehlungen zur Verlängerung der Lebensdauer."
+        "Vergleiche statische Inhalte. Der Wert sagt weder Einbrennrisiko noch Lebensdauer voraus."
       ]
     },
     "mouse-polling-test": {
@@ -1148,14 +1149,12 @@
       ]
     },
     "hdr-peak-brightness-test": {
-      "title": "HDR-Spitzenhelligkeit & Clipping-Test",
-      "description": "Kalibriertes ST.2084 PQ-Muster (100 bis 4.000 Nits) zur Überprüfung von HDR-Tonemapping und Highlight-Verlusten.",
-      "metaTitle": "HDR-Spitzenhelligkeit & Clipping-Test - 100 bis 4000 Nits",
-      "metaDescription": "Testen Sie Highlight-Clipping unter HDR bei 100, 400, 600, 1000 und 4000 Nits zur optimalen Windows- und Spiele-Kalibrierung.",
+      "title": "RGB-Helligkeitsstufen",
+      "description": "Vergleiche zwei Grautöne. Der Test misst keine HDR-Spitzenhelligkeit in Nits.",
+      "metaTitle": "RGB-Helligkeitsstufen",
+      "metaDescription": "Vergleiche zwei Grautöne. Der Test misst keine HDR-Spitzenhelligkeit in Nits.",
       "instructions": [
-        "Aktivieren Sie HDR in den Anzeigeeinstellungen Ihres Betriebssystems.",
-        "Wechseln Sie durch die Helligkeitsstufen von 100 Nits bis 4.000 Nits.",
-        "Prüfen Sie, ob das innere Quadrat sichtbar bleibt oder in einer ausgebrannten weißen Fläche verschwindet."
+        "Vergleiche zwei Grautöne. Der Test misst keine HDR-Spitzenhelligkeit in Nits."
       ]
     },
     "audio-latency-test": {
@@ -2719,8 +2718,8 @@
       "description": "Erkennen Sie die OS-Dunkelmodus-Einstellung und Vorschau von UI in beiden Themes."
     },
     "inputLagTest": {
-      "title": "Display-Input-Lag & Latenz-Visualisierer",
-      "description": "Visualisieren Sie Bildverarbeitungsverzögerungen und Click-to-Photon-Latenzen."
+      "title": "Visueller Reaktionstest mit 10 Versuchen",
+      "description": "Die Zeit umfasst deine Reaktion und Verzögerungen im Browser. Die reine Hardwarelatenz lässt sich damit nicht messen."
     },
     "ambientLightTest": {
       "title": "Umgebungslicht-Sensor-Test",
@@ -2874,7 +2873,7 @@
       "stdDev": "Standardabweichung",
       "histogram": "Reaktionszeit-Verteilung",
       "reset": "Test neustarten",
-      "browserNote": "Misst die Zeitspanne vom optischen Signal bis zum Klick-Event über 10 Versuche.",
+      "browserNote": "Die Zeit umfasst deine Reaktion und Verzögerungen im Browser. Die reine Hardwarelatenz lässt sich damit nicht messen.",
       "excellent": "Exzellent",
       "good": "Gut",
       "average": "Mittel",
@@ -3084,8 +3083,8 @@
       "description": "Erkennen Sie Frame Rate Control (FRC) temporäres Dithering und hochfrequentes Pixelflimmern, das Augenbelastung verursacht."
     },
     "hdrPeakBrightnessTest": {
-      "title": "HDR-Spitzenhelligkeit & Highlight-Clipping",
-      "description": "Erkennen Sie Clipping-Schwellenwerte und Tonemapping-Verhalten über Teststufen von 100 bis 4.000 Nits."
+      "title": "RGB-Helligkeitsstufen",
+      "description": "Vergleiche zwei Grautöne. Der Test misst keine HDR-Spitzenhelligkeit in Nits."
     },
     "audioLatencyTest": {
       "title": "Audio-Hardware-Pipeline & Puffer-Latenz",
@@ -5259,8 +5258,8 @@
         "description": "Defekte Pixel erfassen und Garantieansprüche nach ISO 9241-307 prüfen."
       },
       "oledBurnInCalculator": {
-        "title": "OLED-Einbrennrisiko-Rechner",
-        "description": "Einbrennwahrscheinlichkeit und Gefahrenzonen für OLED-Displays berechnen."
+        "title": "OLED-Belastungsrechner",
+        "description": "Vergleiche statische Inhalte. Der Wert sagt weder Einbrennrisiko noch Lebensdauer voraus."
       },
       "displayCertificate": {
         "title": "Display-Prüfzertifikat",
@@ -8034,7 +8033,7 @@
       "screen-flicker-test": "Flicker Test",
       "hdr-capability-test": "HDR Capability Test",
       "hdr-test": "HDR Visual Test",
-      "hdr-peak-brightness-test": "HDR Peak Brightness",
+      "hdr-peak-brightness-test": "RGB-Helligkeitsstufen",
       "color-gamut-test": "Color Gamut Test",
       "color-accuracy-test": "Color Accuracy Test",
       "color-temperature-test": "Color Temperature Test",
@@ -8060,7 +8059,7 @@
       "audio-sync-test": "Audio Sync Test",
       "network-speed-test": "Internet Speed Test",
       "gamepad-test": "Gamepad Test",
-      "input-lag-test": "Input Lag Test",
+      "input-lag-test": "Visueller Reaktionstest mit 10 Versuchen",
       "vibration-test": "Vibration Test",
       "inspection-laptop": "Laptop Display Inspection",
       "inspection-oled": "OLED Display Inspection",

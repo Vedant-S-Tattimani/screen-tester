@@ -16,7 +16,7 @@ export async function generateMetadata({
   return generateSeoMetadata("/tests/stuck-pixel-test", t("metaTitle"), t("metaDescription"), locale);
 }
 
-const STROBE_COLORS = ["#FF0000", "#00FF00", "#0000FF"];
+const INSPECTION_COLORS = ["#000000", "#FF0000", "#00FF00", "#0000FF", "#FFFFFF"];
 
 export default async function StuckPixelTest({
   params
@@ -50,7 +50,7 @@ export default async function StuckPixelTest({
         ) : undefined
       }
     >
-      <SolidPattern colors={STROBE_COLORS} autoCycleInterval={100} testId="stuck-pixel-test" />
+      <SolidPattern colors={INSPECTION_COLORS} testId="stuck-pixel-test" />
     </TestWrapper>
   );
 }

@@ -206,108 +206,218 @@
   animation-play-state: paused;
 }
 
-/* ==========================================================================
-   Fullscreen Test Viewport — Force all test children to fill the screen
-   ========================================================================== */
 
-/* When the viewport is fullscreen, make its direct children fill it */
+/* A narrow grid cell should wrap its content instead of widening the page. */
+@media screen {
+  main, main > *, :where(main, footer, .mobile-nav) :where(.grid, .flex) > :not(.shrink-0) {
+    min-inline-size: 0;
+  }
+  :where(main, footer, .mobile-nav) :where(h1, h2, h3, h4, p, li, label, a, button, dd) {
+    overflow-wrap: anywhere;
+  }
+  :where(main, header, footer) :where(input, select, textarea) {
+    max-inline-size: 100%;
+    min-inline-size: 0;
+  }
+  :where(main, footer) :where(pre, .prose table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .mobile-nav {
+    max-height: calc(100vh - 4rem);
+    max-height: calc(100dvh - 4rem);
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+  .mobile-nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  @media (max-width: 639px) {
+    :where(header, main, footer) :is(input:not([type=range]), textarea, select) {
+      font-size: 16px;
+    }
+    #test-controls-container :where(button:not([aria-pressed]), a) {
+      min-height: 40px;
+      max-width: 100%;
+      white-space: normal;
+    }
+    #test-controls-container > * {
+      max-width: 100%;
+    }
+  }
+  @media (max-width: 359px) {
+    main .px-6, footer .px-6 { padding-inline: 0.875rem; }
+    main :where(.p-8, .p-6) { padding: 0.875rem; }
+  }
+}
+
+/* Pixel and motion patterns draw into a bounded surface. Forms and reports
+   keep their natural document height so that every control stays reachable. */
+#test-viewport {
+  background: white;
+  overflow: clip;
+}
+#test-viewport[data-layout="surface"] {
+  background: black;
+  aspect-ratio: 16 / 9;
+  min-height: clamp(360px, 65svh, 500px);
+}
 #test-viewport[data-fullscreen="true"] {
-  display: flex !important;
-  flex-direction: column !important;
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 0;
 }
-
-#test-viewport[data-fullscreen="true"] > *:not([class*="absolute"]):not([class*="pointer-events-none"]):not([data-control-bar]) {
-  flex: 1 1 0% !important;
-  width: 100% !important;
-  height: 100% !important;
-  max-height: 100% !important;
-  min-height: 0 !important;
-  border-radius: 0 !important;
-  border: none !important;
-  display: flex !important;
-  flex-direction: column !important;
-  overflow: hidden !important;
+#test-viewport[data-fullscreen="true"][data-layout="surface"] {
+  overflow: hidden;
 }
-
-/* Card-style test containers: when inside fullscreen viewport, fill parent */
-#test-viewport[data-fullscreen="true"] > * > .test-card-container,
-#test-viewport[data-fullscreen="true"] > *[class*="rounded-2xl"],
-#test-viewport[data-fullscreen="true"] > [class*="rounded-2xl"] {
-  border-radius: 0 !important;
-  border: none !important;
-  height: 100% !important;
-  max-height: 100% !important;
-  display: flex !important;
-  flex-direction: column !important;
+#test-viewport[data-fullscreen="true"] > :where(.relative, .rounded-2xl, .flex.h-full) {
+  min-height: 100%;
+  border: none;
+  border-radius: 0;
 }
-
-/* Canvas elements inside fullscreen viewport should expand to fill */
-#test-viewport[data-fullscreen="true"] canvas {
-  flex: 1 1 0% !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  height: auto !important;
-  object-fit: contain;
+#test-viewport[data-layout="content"] > .h-full {
+  height: auto;
 }
-
-/* Control/slider panels inside fullscreen should stay compact */
-#test-viewport[data-fullscreen="true"] .test-controls-panel {
-  flex: 0 0 auto !important;
+#test-viewport[data-test="audio-latency-test"] > .flex.flex-col.overflow-hidden:not(.fixed) {
+  height: auto;
+  overflow: visible;
 }
-
-/* For card-style components with their own fullscreen (fixed inset-0 z-50) */
-/* These already fill the screen but their internals need to flex */
-[class*="fixed"][class*="inset-0"][class*="z-50"] {
-  display: flex !important;
-  flex-direction: column !important;
+#test-viewport[data-layout="content"] > .flex.flex-col > .overflow-y-auto {
+  justify-content: safe center;
 }
-
-[class*="fixed"][class*="inset-0"][class*="z-50"] > div[class*="p-4"],
-[class*="fixed"][class*="inset-0"][class*="z-50"] > div[class*="p-6"],
-[class*="fixed"][class*="inset-0"][class*="z-50"] > div[class*="space-y"] {
-  flex: 1 1 0% !important;
-  min-height: 0 !important;
-  overflow: auto !important;
-  display: flex !important;
-  flex-direction: column !important;
+#test-viewport[data-test="audio-latency-test"] > .flex.flex-col > .flex-1 {
+  flex-basis: auto;
 }
-
-[class*="fixed"][class*="inset-0"][class*="z-50"] canvas {
-  flex: 1 1 0% !important;
-  min-height: 0 !important;
-  height: auto !important;
+.pattern-controls > .flex:not(.flex-col) {
+  max-width: 100%;
+  flex-wrap: wrap;
 }
-
-/* Override fixed canvas heights in fullscreen for all common breakpoints */
-#test-viewport[data-fullscreen="true"] [class*="h-["][class*="px]"] {
-  height: auto !important;
-  flex: 1 1 0% !important;
-  min-height: 0 !important;
+.pattern-controls :where(button, select) {
+  max-width: 100%;
 }
-
-/* Ensure the content area inside cards fills in fullscreen */
-#test-viewport[data-fullscreen="true"] [class*="space-y-"] {
-  flex: 1 1 0% !important;
-  min-height: 0 !important;
-  display: flex !important;
-  flex-direction: column !important;
+#test-viewport[data-test="reaction-time-test"] > .h-full {
+  overflow-y: auto;
 }
-
-/* Keep header bars (border-b, bg-gray-50) at their natural size */
-#test-viewport[data-fullscreen="true"] [class*="border-b"][class*="bg-gray"] {
-  flex: 0 0 auto !important;
-  height: auto !important;
+#test-viewport[data-test="pixel-inversion-test"] > .relative {
+  min-height: 100%;
 }
-
-/* Keep slider/control grids at their natural size */
-#test-viewport[data-fullscreen="true"] [class*="grid-cols"] {
-  flex: 0 0 auto !important;
-  height: auto !important;
+#test-viewport[data-fullscreen="true"] > .relative.flex-col > .aspect-video {
+  flex: 1;
+  max-height: none;
+  min-height: 0;
+  aspect-ratio: auto;
 }
+@media (max-width: 639px) {
+  #test-viewport[data-test="new-monitor-wizard"] > .flex > .flex-1 {
+    overflow: auto;
+    justify-content: safe center;
+  }
+  #test-viewport[data-test="new-monitor-wizard"] .flex.gap-2.rounded-xl {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+  #test-viewport[data-layout="content"] :is(.border-b,.border-t).flex {
+    flex-wrap: wrap;
+    row-gap: .5rem;
+  }
+  #test-viewport[data-layout="content"] :is(.border-b,.border-t).flex > .flex:not(.overflow-x-auto) {
+    flex-wrap: wrap;
+  }
+}
+#test-viewport[data-test="scaling-aspect-test"][data-fullscreen="true"] {
+  overflow: hidden;
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  #test-viewport[data-fullscreen="false"][data-layout="surface"] {
+    min-height: 280px;
+    max-height: 90svh;
+  }
+}
+/* Native fullscreen has its own exit action and the test control bar. */
+:fullscreen .fullscreen-exit { display: none; }
 
-/* Canvas wrapper divs should expand */
-#test-viewport[data-fullscreen="true"] [class*="rounded-xl"][class*="border"][class*="overflow-hidden"] {
-  flex: 1 1 0% !important;
-  min-height: 0 !important;
-  height: auto !important;
+/* Keep reference colors, charts and calibration surfaces independent of the UI theme. */
+@media screen {
+  html[data-theme=dark] {
+    color-scheme: dark;
+    --background: #0d1320;
+    --foreground: #f1f5f9;
+    --card: #171f2e;
+    --card-foreground: #f1f5f9;
+    --primary: #dbeafe;
+    --primary-foreground: #111827;
+    --muted: #1d293a;
+    --muted-foreground: #bdc9da;
+    --secondary: #222d40;
+    --secondary-foreground: #f1f5f9;
+    --accent: #27354b;
+    --accent-foreground: #f1f5f9;
+    --border: #36435a;
+  }
+  html[data-theme=dark] :is(#test-viewport,[data-pattern]) {
+    color-scheme: light;
+    --background: #fff;
+    --foreground: #111827;
+    --card: #fff;
+    --card-foreground: #111827;
+    --muted: #f9fafb;
+    --muted-foreground: #6b7280;
+    --border: #e5e7eb;
+    color: #111827;
+  }
+  html[data-theme=dark] :where(.bg-white,header,footer,.home-hero,.device-menu,[class*="bg-white/"]):not(#test-viewport *,[data-pattern],[data-pattern] *) {
+    background-color: #101827;
+  }
+  html[data-theme=dark] :where(.bg-gray-50,.bg-gray-100,.bg-slate-50,.bg-slate-100,.bg-gray-200,.bg-blue-50,[class*="bg-gray-50/"],[class*="bg-gray-100/"],[class*="bg-slate-50/"],[class*="bg-[#f1f2f4]"]):not(#test-viewport,#test-viewport *,[data-pattern],[data-pattern] *) {
+    background-color:#1c283b;
+  }
+  html[data-theme=dark] :where(.text-gray-950,.text-gray-900,.text-gray-800,.text-gray-700,.text-slate-950,.text-slate-900,.text-slate-800,.text-slate-700,.text-black):not(#test-viewport,#test-viewport *,[data-pattern],[data-pattern] *) {
+    color:#f1f5f9;
+  }
+  html[data-theme=dark] :where(.text-gray-600,.text-gray-500,.text-gray-400,.text-slate-600,.text-slate-500,.text-slate-400):not(#test-viewport,#test-viewport *,[data-pattern],[data-pattern] *) {
+    color:#bfccdf;
+  }
+  html[data-theme=dark] :where(.text-blue-700,.text-blue-600,.text-blue-900,.text-blue-950):not(#test-viewport,#test-viewport *,[data-pattern],[data-pattern] *) { color:#93c5fd; }
+  html[data-theme=dark] :where(.border-gray-100,.border-gray-200,.border-gray-300,.border-slate-200,.border-slate-300,[class*="border-gray-200/"]):not(#test-viewport,#test-viewport *,[data-pattern],[data-pattern] *) { border-color:#35455d; }
+  html[data-theme=dark] :where(.bg-gray-950,.bg-slate-900):is(button,a):not(#test-viewport,#test-viewport *,[data-pattern],[data-pattern] *) {background-color:#2359bb;color:white;}
+  html[data-theme=dark] :is(.bg-white,.bg-gray-100):is(button,a):hover:not(#test-viewport *,[data-pattern] *),
+  html[data-theme=dark] .device-menu :is(a,button):hover {background-color:#273958;color:#fff}
+  html[data-theme=dark] .home-hero > .absolute {opacity:.22;filter:invert(1);mask-image:linear-gradient(90deg,transparent,#000);}
+  html[data-theme=dark] :is(header,footer) img[alt*="Logo"] {filter:invert(1) hue-rotate(180deg)}
+  html[data-theme=dark] header input {color:#f1f5f9}
+  html[data-theme=dark] #header-search-input {background:#223149;}
+  html[data-theme=dark] header :has(> #header-search-input) {background:#223149;}
+  html[data-theme=dark] .device-menu button[aria-pressed] > span > span {background:white;}
+  html[data-theme=dark] #all-screen-tests button[aria-pressed=true] svg {color:#72aaff}
+  html[data-theme=dark] .via-white[class*="from-gray-50"] {
+    background:linear-gradient(145deg,#172338,#101827);
+  }
+  html[data-theme=dark] :is(a,button)[class*="hover:bg-gray-"]:hover:not(#test-viewport,#test-viewport *,[data-pattern],[data-pattern] *) {
+    background-color:#273958;
+    color:white;
+  }
+  html[data-theme=dark] .device-menu .text-amber-700 {color:#fcd34d;}
+  html[data-theme=dark] [data-pattern].bg-black.text-white {color:#fff;}
+  html[data-tv=true] :focus {
+    outline: 4px solid #ffbf00 !important;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px #182338;
+    scroll-margin: 6rem 1rem;
+  }
+  html[data-tv=true] :where(a,button,input,select,summary) {scroll-margin-block:6rem}
+  html[data-tv=true] #all-screen-tests h4 {font-size:1.1rem}
+  html[data-tv=true] #all-screen-tests p {font-size:1rem}
+  dialog.device-menu:not([open]) {display:none;}
+  html:has(.device-menu[open]) {overflow:hidden;}
+  @media (max-width:359px) {
+    header > .mx-auto {padding-inline:6px; gap:2px;}
+    header .size-11,header .size-10 {width:36px;}
+    header img {width:26px;height:26px;}
+    header a span.font-mono {letter-spacing:.06em}
+  }
 }

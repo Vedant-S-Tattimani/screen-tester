@@ -47,7 +47,7 @@ export interface DeviceProfile {
 async function detectRefreshRate(): Promise<number> {
   return new Promise((resolve) => {
     if (typeof window === "undefined") {
-      resolve(60);
+      resolve(0);
       return;
     }
 
@@ -86,7 +86,7 @@ async function detectRefreshRate(): Promise<number> {
     frameId = requestAnimationFrame(tick);
     setTimeout(() => {
       cancelAnimationFrame(frameId);
-      resolve(60);
+      resolve(0);
     }, 3000);
   });
 }
@@ -112,7 +112,7 @@ async function checkBattery(): Promise<boolean> {
     if ("getBattery" in navigator) {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const battery = await (navigator as any).getBattery();
-      return !!battery;
+      return !!battery && (battery.level < 1 || battery.charging === false);
     }
   } catch { /* ignore */ }
   return false;
@@ -259,7 +259,7 @@ export async function detectDeviceCapabilities(): Promise<DeviceProfile> {
         { id: "gtg-response-time-test", title: "GTG Response Time", href: "/tests/gtg-response-time-test", reason: "Measure pixel response time", reasonKey: "reasons.gtgResponse" },
       ],
     });
-  } else {
+  } else if (refreshRate > 0) {
     capabilities.push({
       id: "standard-refresh",
       label: "Refresh Rate",
@@ -396,7 +396,7 @@ export async function detectDeviceCapabilities(): Promise<DeviceProfile> {
       id: "media",
       label: "Camera & Audio",
       labelKey: "capabilities.media",
-      value: "Media Devices Available",
+      value: "Media API supported",
       icon: "camera",
       recommendedTests: [
         { id: "webcam-test", title: "Webcam Test", href: "/tests/webcam-test", reason: "Test your camera feed and resolution", reasonKey: "reasons.webcamFeed" },
@@ -411,7 +411,7 @@ export async function detectDeviceCapabilities(): Promise<DeviceProfile> {
   // 12. Network Connectivity (Online & Speed)
   if (typeof navigator !== "undefined" && "onLine" in navigator) {
     const conn = (navigator as unknown as { connection?: { effectiveType?: string; downlink?: number } }).connection;
-    const netDesc = conn?.effectiveType ? `${conn.effectiveType.toUpperCase()} Connected` : "Online";
+    const netDesc = !navigator.onLine ? "Offline" : conn?.effectiveType ? `Online · ${conn.effectiveType.toUpperCase()} speed class` : "Online";
     capabilities.push({
       id: "network",
       label: "Network Connection",
@@ -475,7 +475,7 @@ export async function detectDeviceCapabilities(): Promise<DeviceProfile> {
   // Build summary
   const summaryParts: string[] = [];
   summaryParts.push(resLabel);
-  summaryParts.push(`${refreshRate}Hz`);
+  if (refreshRate) summaryParts.push(`${refreshRate}Hz`);
   if (hasHDR) summaryParts.push("HDR");
   if (hasP3 || hasRec2020) summaryParts.push(hasRec2020 ? "Rec.2020" : "P3");
   if (isOLED) summaryParts.push("OLED");

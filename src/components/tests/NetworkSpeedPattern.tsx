@@ -50,7 +50,7 @@ export interface SpeedResult {
 
 type TestPhase = "idle" | "ping" | "download" | "upload" | "complete" | "error";
 
-const STORAGE_KEY_HISTORY = "screen-tester-speedtest-history";
+const STORAGE_KEY_HISTORY = "screen-tester-speedtest-history-v2";
 
 // Helper for polar to cartesian coordinate conversion for SVG gauge
 function polarToCartesian(centerX: number, centerY: number, radius: number, angleInDegrees: number) {
@@ -199,61 +199,41 @@ export function NetworkSpeedPattern({ testId = "network-speed-test" }: NetworkSp
       const pingSamples: number[] = [];
       let detectedServer = "Cloudflare Global Anycast";
       let clientIp = "";
-      let isFallbackMode = false;
+
 
       // Sample 6 times for ping & jitter
       for (let i = 0; i < 6; i++) {
         if (signal.aborted) return;
         const pingStart = performance.now();
 
-        try {
-          const pingUrl = `https://speed.cloudflare.com/__down?bytes=0&_t=${Date.now()}_${i}`;
-          const res = await fetch(pingUrl, {
-            method: "GET",
-            cache: "no-store",
-            signal,
-          });
-
-          if (res.ok) {
-            const rtt = Math.round(performance.now() - pingStart);
-            pingSamples.push(rtt);
-            setLivePing(rtt);
-
-            if (i === 0) {
-              const colo = res.headers.get("cf-meta-colo") || res.headers.get("colo");
-              const city = res.headers.get("city") || res.headers.get("cf-meta-city");
-              const country = res.headers.get("country") || res.headers.get("cf-meta-country");
-              const ip = res.headers.get("cf-meta-ip") || "";
-              if (colo || city) {
-                detectedServer = `Cloudflare Edge · ${city ? `${city}, ` : ""}${country || ""} (${colo || "Anycast"})`;
-              }
-              clientIp = ip;
-              setServerMeta({
-                name: detectedServer,
-                city: city || undefined,
-                country: country || undefined,
-                ip: ip || undefined,
-              });
-            }
-          } else {
-            throw new Error(`Ping failed with HTTP ${res.status}`);
-          }
-        } catch (err: any) {
-          if (err.name === "AbortError") return;
-
-          isFallbackMode = true;
-          detectedServer = "Local Server Benchmark";
-          setServerMeta({ name: detectedServer });
-
-          const fallbackStart = performance.now();
-          await fetch(`/favicon.ico?_t=${Date.now()}_${i}`, {
-            method: "GET",
-            cache: "no-store",
-            signal,
-          }).catch(() => null);
-          const rtt = Math.round(performance.now() - fallbackStart);
+        const pingUrl = `https://speed.cloudflare.com/__down?bytes=0&_t=${Date.now()}_${i}`;
+        const res = await fetch(pingUrl, {
+          method: "GET",
+          cache: "no-store",
+          signal,
+        });
+        if (res.ok) {
+          const rtt = Math.round(performance.now() - pingStart);
           pingSamples.push(rtt);
           setLivePing(rtt);
+          if (i === 0) {
+            const colo = res.headers.get("cf-meta-colo") || res.headers.get("colo");
+            const city = res.headers.get("city") || res.headers.get("cf-meta-city");
+            const country = res.headers.get("country") || res.headers.get("cf-meta-country");
+            const ip = res.headers.get("cf-meta-ip") || "";
+            if (colo || city) {
+              detectedServer = `Cloudflare Edge · ${city ? `${city}, ` : ""}${country || ""} (${colo || "Anycast"})`;
+            }
+            clientIp = ip;
+            setServerMeta({
+              name: detectedServer,
+              city: city || undefined,
+              country: country || undefined,
+              ip: ip || undefined,
+            });
+          }
+        } else {
+          throw new Error(`Ping failed with HTTP ${res.status}`);
         }
 
         setProgress(Math.round(4 + ((i + 1) / 6) * 20));
@@ -262,14 +242,14 @@ export function NetworkSpeedPattern({ testId = "network-speed-test" }: NetworkSp
 
       if (signal.aborted) return;
 
-      const validPings = pingSamples.length > 0 ? pingSamples : [25];
+      const validPings = pingSamples;
       const minPing = Math.min(...validPings);
 
       let jitterSum = 0;
       for (let j = 1; j < validPings.length; j++) {
         jitterSum += Math.abs(validPings[j] - validPings[j - 1]);
       }
-      const calculatedJitter = validPings.length > 1 ? Math.round(jitterSum / (validPings.length - 1)) : 2;
+      const calculatedJitter = Math.round(jitterSum / (validPings.length - 1));
 
       // ==========================================
       // PHASE 2: STREAMING DOWNLOAD TEST (25% -> 65%)
@@ -284,9 +264,7 @@ export function NetworkSpeedPattern({ testId = "network-speed-test" }: NetworkSp
       let smoothSpeed = 0;
 
       const runDownloadChunk = async (bytesToFetch: number, maxDurationMs: number = 3500) => {
-        const downloadUrl = isFallbackMode
-          ? `/hero-fluid.png?_t=${Date.now()}`
-          : `https://speed.cloudflare.com/__down?bytes=${bytesToFetch}&_t=${Date.now()}`;
+        const downloadUrl = `https://speed.cloudflare.com/__down?bytes=${bytesToFetch}&_t=${Date.now()}`;
 
         const res = await fetch(downloadUrl, {
           method: "GET",
@@ -321,7 +299,7 @@ export function NetworkSpeedPattern({ testId = "network-speed-test" }: NetworkSp
             const bytesDelta = totalDownloadBytes - lastBytes;
             const currentInstantSpeed = (bytesDelta * 8) / (delta / 1000) / 1_000_000;
             smoothSpeed = smoothSpeed === 0 ? currentInstantSpeed : smoothSpeed * 0.65 + currentInstantSpeed * 0.35;
-            setLiveSpeed(Math.max(0.1, Math.round(smoothSpeed * 100) / 100));
+            setLiveSpeed(Math.round(smoothSpeed * 100) / 100);
 
             lastTick = now;
             lastBytes = totalDownloadBytes;
@@ -341,7 +319,7 @@ export function NetworkSpeedPattern({ testId = "network-speed-test" }: NetworkSp
       // Stage 1: Warmup & Initial throughput
       downloadStartTime = performance.now();
       lastTick = downloadStartTime;
-      await runDownloadChunk(isFallbackMode ? 500000 : 1000000, 2500);
+      await runDownloadChunk(1000000, 2500);
       setProgress(40);
 
       const stage1Elapsed = (performance.now() - downloadStartTime) / 1000;
@@ -360,7 +338,7 @@ export function NetworkSpeedPattern({ testId = "network-speed-test" }: NetworkSp
 
       const totalDownloadElapsedSec = (performance.now() - downloadStartTime) / 1000;
       const measuredDownloadSpeed = Math.round(((totalDownloadBytes * 8) / (totalDownloadElapsedSec || 1) / 1_000_000) * 100) / 100;
-      const finalDownload = Math.max(0.5, measuredDownloadSpeed);
+      const finalDownload = measuredDownloadSpeed;
       setLiveSpeed(finalDownload);
 
       // ==========================================
@@ -372,7 +350,7 @@ export function NetworkSpeedPattern({ testId = "network-speed-test" }: NetworkSp
 
       let measuredUploadSpeed = 0;
 
-      if (!isFallbackMode) {
+      {
         let uploadBytesCount = 1000000;
         if (finalDownload > 60) {
           uploadBytesCount = 3000000;
@@ -402,23 +380,17 @@ export function NetworkSpeedPattern({ testId = "network-speed-test" }: NetworkSp
             signal,
           });
 
-          clearInterval(uploadInterval);
-
           if (uploadRes.ok) {
             const uploadElapsedSec = (performance.now() - uploadStartTime) / 1000;
             measuredUploadSpeed = Math.round(((uploadBytesCount * 8) / (uploadElapsedSec || 1) / 1_000_000) * 100) / 100;
           } else {
             throw new Error(`Upload returned status ${uploadRes.status}`);
           }
-        } catch (uploadErr: any) {
+        } finally {
           clearInterval(uploadInterval);
-          if (uploadErr.name === "AbortError") return;
-          measuredUploadSpeed = Math.round(Math.max(1, finalDownload * 0.28) * 100) / 100;
         }
-      } else {
-        measuredUploadSpeed = Math.round(Math.max(1, finalDownload * 0.3) * 100) / 100;
       }
-
+      if (signal.aborted) return;
       setLiveSpeed(measuredUploadSpeed);
       setProgress(100);
 
@@ -533,7 +505,7 @@ export function NetworkSpeedPattern({ testId = "network-speed-test" }: NetworkSp
   }
 
   return (
-    <div className="w-full h-full bg-slate-50/60 overflow-y-auto p-3 sm:p-6 flex flex-col items-center">
+    <div className="w-full h-full bg-slate-50 overflow-y-auto p-3 sm:p-6 flex flex-col items-center">
       <div className="w-full max-w-3xl space-y-6">
         {/* MAIN TEST CARD */}
         <div className="bg-white border border-gray-200/90 rounded-2xl p-5 sm:p-8 shadow-xs relative overflow-hidden">
@@ -569,7 +541,7 @@ export function NetworkSpeedPattern({ testId = "network-speed-test" }: NetworkSp
 
           {/* RADIAL SPEEDOMETER */}
           <div className="flex flex-col items-center justify-center my-1 relative">
-            <div className="relative w-64 h-56 sm:w-72 sm:h-64 flex items-center justify-center">
+            <div className="relative w-64 max-w-full h-56 sm:w-72 sm:h-64 flex items-center justify-center">
               <svg className="w-full h-full overflow-visible" viewBox="0 0 240 190">
                 <defs>
                   <linearGradient id="speedGradient" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -758,7 +730,7 @@ export function NetworkSpeedPattern({ testId = "network-speed-test" }: NetworkSp
           {/* 4-METRIC RESULT CARDS (Download, Upload, Ping, Jitter) */}
           {results && !testing && (
             <div className="mt-6 border-t border-gray-100 pt-5">
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div className="grid grid-cols-1 min-[400px]:grid-cols-2 md:grid-cols-4 gap-3">
                 {/* Download */}
                 <div className="p-3.5 bg-blue-50/50 border border-blue-100 rounded-xl flex flex-col justify-between">
                   <div className="flex items-center justify-between text-xs font-semibold text-blue-700">
@@ -896,7 +868,7 @@ export function NetworkSpeedPattern({ testId = "network-speed-test" }: NetworkSp
               </span>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="grid grid-cols-1 min-[400px]:grid-cols-2 md:grid-cols-4 gap-3">
               <div className="p-3 bg-gray-50 rounded-lg">
                 <div className="text-[10px] text-gray-400 uppercase tracking-wider font-semibold">
                   {safeT("connectionType", "Type")}

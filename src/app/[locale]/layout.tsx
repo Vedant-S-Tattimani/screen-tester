@@ -132,6 +132,7 @@ export default async function RootLayout({
   return (
     <html lang={locale} className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{__html:"try{if((localStorage.getItem('screen-tester:dark')??String(matchMedia('(prefers-color-scheme: dark)').matches))==='true')document.documentElement.dataset.theme='dark'}catch{}"}}/>
         <Script
           id="extension-error-handler"
           strategy="beforeInteractive"

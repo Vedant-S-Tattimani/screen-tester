@@ -24,6 +24,7 @@ export function BatteryPattern({ testId = "battery-test" }: BatteryPatternProps)
 
   useEffect(() => {
     let batteryRef: any = null;
+    const controller = new AbortController();
 
     const updateBattery = (b: any) => {
       const info: BatteryInfo = {
@@ -38,12 +39,13 @@ export function BatteryPattern({ testId = "battery-test" }: BatteryPatternProps)
 
     if ("getBattery" in navigator) {
       (navigator as any).getBattery().then((b: any) => {
+        if (controller.signal.aborted) return;
         batteryRef = b;
         updateBattery(b);
-        b.addEventListener("levelchange", () => updateBattery(b));
-        b.addEventListener("chargingchange", () => updateBattery(b));
-        b.addEventListener("chargingtimechange", () => updateBattery(b));
-        b.addEventListener("dischargingtimechange", () => updateBattery(b));
+        b.addEventListener("levelchange", () => updateBattery(b), { signal: controller.signal });
+        b.addEventListener("chargingchange", () => updateBattery(b), { signal: controller.signal });
+        b.addEventListener("chargingtimechange", () => updateBattery(b), { signal: controller.signal });
+        b.addEventListener("dischargingtimechange", () => updateBattery(b), { signal: controller.signal });
       }).catch(() => setSupported(false));
     } else {
       setSupported(false);
@@ -53,7 +55,7 @@ export function BatteryPattern({ testId = "battery-test" }: BatteryPatternProps)
       if (batteryRef) updateBattery(batteryRef);
     }, 10000);
 
-    return () => clearInterval(interval);
+    return () => { controller.abort(); clearInterval(interval); };
   }, []);
 
   const formatTime = (seconds: number): string => {

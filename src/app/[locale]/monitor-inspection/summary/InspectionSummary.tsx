@@ -1,4 +1,5 @@
 "use client";
+import {ReportActions} from "@/components/inspection-report/ReportActions";
 
 import { useEffect, useState, useRef, useMemo } from "react";
 import { Link, useRouter } from "@/i18n/routing";
@@ -286,6 +287,7 @@ export function InspectionSummary() {
         </div>
       )}
 
+      <ReportActions records={historyList} report={currentDisplayReport} />
       {/* Top Action Toolbar (when report data is present) */}
       {!isEmpty && (
         <div className="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs print:hidden">

@@ -1,3 +1,5 @@
+import { labTools } from "@/data/lab";
+import { testPath } from "@/data/testPath";
 import Image from "next/image";
 import { Link } from "@/i18n/routing";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -112,6 +114,8 @@ export default async function Home({
   };
 
   const toolsMap: Record<string, string> = {
+    "voice-recorder": "voiceRecorder",
+    "browser-compatibility": "browserCompatibility",
     "display-bandwidth-calculator": "displayBandwidthCalculator",
     "viewing-distance-calculator": "viewingDistanceCalculator",
     "dual-monitor-matcher": "dualMonitorMatcher",
@@ -178,8 +182,8 @@ export default async function Home({
       } catch {}
     }
 
-    const isTool = !!toolsMap[id];
-    const href = isTool ? `/tools/${id}` : `/tests/${id}`;
+
+    const href = testPath(id);
 
     return {
       id,
@@ -309,6 +313,8 @@ export default async function Home({
       id: "toolsCalculators",
       title: t("allTestsCategories.toolsCalculators"),
       tests: [
+        getTestItem("voice-recorder", "toolsCalculators"),
+        getTestItem("browser-compatibility", "toolsCalculators"),
         getTestItem("new-monitor-wizard", "toolsCalculators"),
         getTestItem("dpi-calculator", "toolsCalculators"),
         getTestItem("display-bandwidth-calculator", "toolsCalculators"),
@@ -319,6 +325,13 @@ export default async function Home({
         getTestItem("osd-calibration-guide", "toolsCalculators"),
         getTestItem("eink-refresh-tool", "toolsCalculators")
       ]
+    },
+    {
+      id: "lab",
+      title: t("allTestsCategories.lab"),
+      tests: [
+        ...labTools.map(tool => ({...tool, category:"lab"}))
+      ]
     }
   ];
 
@@ -327,7 +340,7 @@ export default async function Home({
       {/* ================================================== */}
       {/* 1. HERO SECTION                                    */}
       {/* ================================================== */}
-      <section className="relative overflow-hidden bg-[#f8f8f7] border-b border-gray-200/60">
+      <section className="home-hero relative overflow-hidden bg-[#f8f8f7] border-b border-gray-200/60">
         {/* Full-bleed fluid artwork — positioned absolutely to bleed to the right viewport edge */}
         <div className="absolute top-0 bottom-0 right-0 w-[70%] sm:w-[68%] md:w-[65%] lg:w-[63%] xl:w-[62%] pointer-events-none select-none z-0">
           <Image
@@ -347,7 +360,7 @@ export default async function Home({
         {/* Content container */}
         <div className="max-w-[1360px] mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
           {/* Left Hero Content */}
-          <div className="max-w-2xl pt-14 sm:pt-16 md:pt-20 lg:pt-24 pb-14 sm:pb-16 md:pb-20 lg:pb-24">
+          <div className="max-w-2xl pt-20 sm:pt-16 md:pt-20 lg:pt-24 pb-14 sm:pb-16 md:pb-20 lg:pb-24">
             {/* Monospace Eyebrow */}
             <div className="text-xs sm:text-[13px] font-mono font-bold uppercase tracking-[0.22em] text-gray-800 mb-4 sm:mb-5 select-none">
               {t("eyebrow")}
@@ -362,6 +375,10 @@ export default async function Home({
             <p className="text-sm sm:text-[15px] md:text-base text-gray-600 leading-relaxed max-w-xl font-normal">
               {t("description")}
             </p>
+            <a href="#all-screen-tests" className="mt-7 inline-flex items-center gap-3 rounded-xl bg-gray-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 focus-visible:ring-4">
+              {t("allTestsFilterAll")} · {categories.reduce((n,c)=>n+c.tests.length,0)}
+              <ArrowRight className="size-4 rotate-90"/>
+            </a>
           </div>
         </div>
       </section>

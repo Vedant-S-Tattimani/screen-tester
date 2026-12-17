@@ -52,7 +52,7 @@ testId }: { testId: string }) {
     }
 
     // Extract latency details
-    const baseLatency = (ctx.baseLatency || 0) * 1000;
+    const baseLatency = (ctx.baseLatency ?? NaN) * 1000;
     // outputLatency is supported in Chromium browsers
     const outputLatency = ((ctx as unknown as { outputLatency?: number }).outputLatency || 0) * 1000;
     const total = baseLatency + outputLatency;
@@ -129,7 +129,7 @@ testId }: { testId: string }) {
       </div>
 
       {/* Main Diagnostic Area */}
-      <div className="relative flex-1 flex flex-col items-center justify-center p-6 sm:p-10 overflow-y-auto">
+      <div className="relative flex-1 flex flex-col items-center justify-center p-3 sm:p-10 overflow-y-auto">
         {/* Visual Flash Trigger Orb */}
         <div className="flex flex-col items-center mb-8">
           <button
@@ -163,19 +163,19 @@ testId }: { testId: string }) {
 
           <div className="bg-neutral-900/80 border border-neutral-800 p-3 rounded-xl text-center">
             <span className="text-[11px] font-mono text-neutral-400 uppercase tracking-wider block">
-              Base Kernel Latency
+              Audio context latency
             </span>
             <span className="text-lg font-bold font-mono text-blue-400">
-              {stats ? `${stats.baseLatencyMs} ms` : "—"}
+              {stats && Number.isFinite(stats.baseLatencyMs) ? `${stats.baseLatencyMs} ms` : "—"}
             </span>
           </div>
 
           <div className="bg-neutral-900/80 border border-neutral-800 p-3 rounded-xl text-center">
             <span className="text-[11px] font-mono text-neutral-400 uppercase tracking-wider block">
-              Driver Output Latency
+              Reported output latency
             </span>
             <span className="text-lg font-bold font-mono text-amber-400">
-              {stats && stats.outputLatencyMs > 0 ? `${stats.outputLatencyMs} ms` : stats ? "Kernel Direct" : "—"}
+              {stats && stats.outputLatencyMs > 0 ? `${stats.outputLatencyMs} ms` : stats ? "Unavailable" : "—"}
             </span>
           </div>
 
@@ -222,7 +222,7 @@ testId }: { testId: string }) {
       </div>
 
       {/* Bottom Technical Context */}
-      <div className="z-20 bg-neutral-900/95 backdrop-blur-xl border-t border-neutral-800 px-4 sm:px-6 py-3 flex items-center justify-between text-[11px] font-mono text-neutral-400">
+      <div className="z-20 bg-neutral-900/95 backdrop-blur-xl border-t border-neutral-800 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between text-[11px] font-mono text-neutral-400">
         <div>
           Web Audio AudioContext API • Real-Time Hardware Buffer Analysis
         </div>

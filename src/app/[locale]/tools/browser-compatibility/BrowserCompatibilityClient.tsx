@@ -1,5 +1,6 @@
 "use client";
 
+import { testPath } from "@/data/testPath";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
@@ -367,7 +368,7 @@ export function BrowserCompatibilityClient() {
                 {TEST_REQUIREMENTS_MATRIX.map((test) => (
                   <tr key={test.testId} className="hover:bg-slate-50/50">
                     <td className="py-3 px-4 font-semibold text-slate-900">
-                      <Link href={`/tests/${test.testId}`} className="hover:text-blue-600 inline-flex items-center gap-1">
+                      <Link href={testPath(test.testId)} className="hover:text-blue-600 inline-flex items-center gap-1">
                         <span>{test.testName}</span>
                         <ExternalLink className="w-3 h-3 text-slate-400" />
                       </Link>

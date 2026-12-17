@@ -44,6 +44,7 @@ export function InputLagPattern({ testId = "input-lag-test" }: InputLagPatternPr
 
   const handleClick = useCallback(() => {
     if (phase === "waiting") {
+      if (trialCount >= totalTrials) return;
       startTrial();
       return;
     }
@@ -52,7 +53,7 @@ export function InputLagPattern({ testId = "input-lag-test" }: InputLagPatternPr
       // Clicked too early
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
       setPhase("too-early");
-      setTimeout(() => startTrial(), 1500);
+      timeoutRef.current = setTimeout(() => startTrial(), 1500);
       return;
     }
 
@@ -65,7 +66,7 @@ export function InputLagPattern({ testId = "input-lag-test" }: InputLagPatternPr
       setPhase("result");
 
       // Auto-advance to next trial
-      setTimeout(() => {
+      timeoutRef.current = setTimeout(() => {
         if (trialCount + 1 < totalTrials) {
           startTrial();
         } else {
@@ -119,9 +120,17 @@ export function InputLagPattern({ testId = "input-lag-test" }: InputLagPatternPr
     <div className="w-full max-w-3xl mx-auto p-4 sm:p-6 space-y-6">
       {/* Click Zone */}
       <div
-        onClick={handleClick}
+        role="button"
+        tabIndex={0}
+        onKeyDown={e => {
+          if (e.key === " " || e.key === "Enter") {
+            e.preventDefault()
+            if (!e.repeat) handleClick()
+          }
+        }}
+        onPointerDown={handleClick}
         className={cn(
-          "rounded-2xl border-2 p-8 sm:p-12 flex flex-col items-center justify-center min-h-[280px] cursor-pointer transition-all duration-150 select-none",
+          "rounded-2xl border-2 p-8 sm:p-12 flex flex-col items-center justify-center min-h-[280px] cursor-pointer select-none",
           getPhaseColor(),
           phase === "ready" && "border-red-600",
           phase === "stimulus" && "border-green-600",
@@ -130,7 +139,8 @@ export function InputLagPattern({ testId = "input-lag-test" }: InputLagPatternPr
           phase === "result" && "border-blue-200"
         )}
       >
-        {phase === "waiting" && (
+        {phase === "waiting" && trialCount === totalTrials && <strong>{t("avgTime")} · {stats.avg} ms</strong>}
+        {phase === "waiting" && trialCount < totalTrials && (
           <div className="flex flex-col items-center gap-3">
             <Target className="w-12 h-12 text-gray-300" />
             <h3 className="text-lg font-bold text-gray-700">{t("clickToStart")}</h3>

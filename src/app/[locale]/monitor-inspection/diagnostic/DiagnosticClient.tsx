@@ -1,5 +1,6 @@
 "use client";
 
+import { testPath } from "@/data/testPath";
 import { useState } from "react";
 import { Link, useRouter } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
@@ -115,7 +116,7 @@ export function DiagnosticClient() {
   const handleStartQueue = () => {
     if (selectedTests.length === 0) return;
 
-    const queuePaths = selectedTests.map(id => `/tests/${id}`);
+    const queuePaths = selectedTests.map(id => testPath(id));
     startNewInspectionSession("Diagnostic Checkup", queuePaths, "diagnostic");
     router.push(queuePaths[0]);
   };
@@ -252,7 +253,7 @@ export function DiagnosticClient() {
                     </div>
 
                     <Link
-                      href={`/tests/${testId}`}
+                      href={testPath(testId)}
                       className="text-xs font-medium text-gray-500 hover:text-gray-950 whitespace-nowrap transition-colors flex items-center gap-1 pt-0.5"
                     >
                       <span>{t("preview")}</span>

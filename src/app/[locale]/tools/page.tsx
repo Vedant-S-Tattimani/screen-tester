@@ -1,3 +1,4 @@
+import { labTools } from "@/data/lab";
 import { Metadata } from "next";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/routing";
@@ -46,6 +47,7 @@ export async function generateMetadata({
 }
 
 const TOOLS_CONFIG = [
+  ...labTools.map(tool => ({...tool, key: tool.id, icon: Calculator, iconColor: "text-blue-700"})),
   {
     id: "display-info",
     key: "displayInfo",
@@ -212,8 +214,9 @@ export default async function ToolsPage({
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {TOOLS_CONFIG.map((tool) => {
             const Icon = tool.icon;
-            const title = t.has(`items.${tool.key}.title`) ? t(`items.${tool.key}.title`) : tool.key;
-            const description = t.has(`items.${tool.key}.description`) ? t(`items.${tool.key}.description`) : "";
+            const lab = labTools.find(item => item.id === tool.id)
+            const title = lab ? lab.title : t.has(`items.${tool.key}.title`) ? t(`items.${tool.key}.title`) : tool.key;
+            const description = lab ? lab.description : t.has(`items.${tool.key}.description`) ? t(`items.${tool.key}.description`) : "";
             const badge = t.has(`items.${tool.key}.badge`) ? t(`items.${tool.key}.badge`) : "TOOL";
             return (
               <Link

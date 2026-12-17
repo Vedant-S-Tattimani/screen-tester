@@ -3,8 +3,6 @@ import { Metadata } from "next";
 import { TestWrapper } from "@/components/test-runner/TestWrapper";
 import { OledBurnInCalculatorPattern } from "@/components/tests/OledBurnInCalculatorPattern";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { FeatureExplainer } from "@/components/test-runner/FeatureExplainer";
-import { getFeatureExplainer, getExplainerLabels } from "@/data/explainers";
 
 export async function generateMetadata({
   params
@@ -24,8 +22,6 @@ export default async function OledBurnInCalculatorPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "TestPages.oled-burn-in-calculator" });
-  const explainerData = getFeatureExplainer("oled-burn-in-calculator", locale);
-  const explainerLabels = getExplainerLabels(locale);
 
   return (
     <TestWrapper
@@ -39,11 +35,7 @@ export default async function OledBurnInCalculatorPage({
           ))}
         </ul>
       }
-      educationalContent={
-        explainerData ? (
-          <FeatureExplainer data={explainerData} labels={explainerLabels} />
-        ) : undefined
-      }
+
     >
       <OledBurnInCalculatorPattern testId="oled-burn-in-calculator" />
     </TestWrapper>
