@@ -208,6 +208,7 @@ function getTestIcon(id: string) {
   }
 }
 
+import {useCopy} from "@/lib/studioCopy";
 export function AllScreenTests({
   categories,
   searchPlaceholder,
@@ -222,6 +223,7 @@ export function AllScreenTests({
     return categories.reduce((sum, cat) => sum + cat.tests.length, 0);
   }, [categories]);
 
+  const copy=useCopy();
   const { favorites, recent, toggle, clear } = useLibrary();
   const [view, setView] = useState("all");
   useEffect(() => {
@@ -277,7 +279,7 @@ export function AllScreenTests({
       const tests = matches
         .flatMap((c) => c.tests)
         .sort((a, b) => recent.indexOf(a.href) - recent.indexOf(b.href));
-      return [{ id: "recent", title: "Recently used", tests }];
+      return [{ id: "recent", title: copy("Recently used"), tests }];
     }
     return matches;
   }, [categories, selectedCategory, query, view, recent, favorites]);
@@ -305,8 +307,8 @@ export function AllScreenTests({
       <div className="mb-4 flex flex-wrap items-center gap-1 border-b border-gray-200 text-sm font-semibold">
         {[
           ["all", filterAllText],
-          ["favorites", "Favorites"],
-          ["recent", "Recent"],
+          ["favorites", copy("Favorites")],
+          ["recent", copy("Recent")],
         ].map(([key, label]) => (
           <button
             key={key}
@@ -327,7 +329,7 @@ export function AllScreenTests({
             className="ml-auto py-3 font-normal text-blue-700"
             onClick={clear}
           >
-            Clear recent
+            {copy("Clear recent")}
           </button>
         )}
       </div>
@@ -441,7 +443,7 @@ export function AllScreenTests({
                     </Link>
                     <button
                       type="button"
-                      aria-label={`Favorite ${test.title}`}
+                      aria-label={`${copy("Favorite")} ${test.title}`}
                       aria-pressed={favorites.includes(test.href)}
                       onClick={() => toggle(test.href)}
                       className="absolute right-0 top-0 grid size-11 place-items-center rounded-xl text-gray-500 hover:bg-blue-50 hover:text-blue-700 aria-pressed:text-blue-700"
@@ -465,9 +467,9 @@ export function AllScreenTests({
         <div className="py-16 text-center bg-gray-50/50 border border-dashed border-gray-200 rounded-2xl">
           <p className="text-xs sm:text-sm text-gray-500">
             {view === "favorites" && !favorites.length
-              ? "Select a star to save a test on this device."
+              ? copy("Select a star to save a test on this device.")
               : view === "recent" && !recent.length
-                ? "Open a test to see it here."
+                ? copy("Open a test to see it here.")
                 : noResultsText}
           </p>
           <button

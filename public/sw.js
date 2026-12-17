@@ -3,7 +3,7 @@ const version = "development";
 const assets = [/* ASSETS */];
 const prefix = "screen-tester-pages-";
 const cacheName = prefix + version;
-const isPage = path => /^\/(en|fr|de|es|hi|ko|ja|pt)(\/[a-z0-9-]+)*$/.test(path);
+const isPage = path => /^\/(en|fr|de|es|hi|ko|ja|pt|pl|it|nl)(\/[a-z0-9-]+)*$/.test(path);
 const pageKey = path => path.replace(/\/$/, "") || "/en";
 
 self.addEventListener("install",event=>{

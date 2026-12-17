@@ -1,4 +1,5 @@
 "use client";
+import { useCopy } from "@/lib/studioCopy";
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "@/i18n/routing";
@@ -40,6 +41,8 @@ function Switch({ active }: { active: boolean }) {
 }
 
 export default function DeviceMenu() {
+  const copy = useCopy();
+
   const path = usePathname();
   const locale = useLocale();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -156,8 +159,8 @@ export default function DeviceMenu() {
       channel.port1.close();
       setStatus(
         e.data.ok
-          ? "Offline copy ready."
-          : "Download incomplete. Please check storage and try again.",
+          ? copy("Offline copy ready.")
+          : copy("Download incomplete. Please check storage and try again."),
       );
       void listSaved();
     };
@@ -181,9 +184,10 @@ export default function DeviceMenu() {
     <>
       <button
         type="button"
-        title="Preferences and sharing"
-        aria-label="Preferences and sharing"
+        title={copy("Preferences and sharing")}
+        aria-label={copy("Preferences and sharing")}
         aria-haspopup="dialog"
+        aria-controls="device-preferences-panel"
         onClick={show}
         className="grid size-10 shrink-0 place-items-center rounded-full text-gray-700 hover:bg-gray-100"
       >
@@ -191,14 +195,14 @@ export default function DeviceMenu() {
       </button>
       {!online && (
         <span className="fixed bottom-3 left-3 rounded-lg bg-slate-900 px-3 py-1 text-xs text-white">
-          Offline
+          {copy("Offline")}
         </span>
       )}
       <dialog
         ref={dialog}
         onClose={() => setOpen(false)}
         aria-labelledby="device-preferences"
-        lang="en"
+        id="device-preferences-panel"
         className="device-menu m-auto max-h-[90dvh] w-[min(92vw,26rem)] overflow-y-auto overscroll-contain rounded-2xl bg-white p-4 text-gray-950 shadow-2xl backdrop:bg-slate-950/50"
         onClick={(e) => {
           if (e.target === dialog.current) {
@@ -215,11 +219,11 @@ export default function DeviceMenu() {
       >
         <div className="mb-3 flex items-center justify-between border-b border-gray-200 pb-2 pl-3">
           <h2 id="device-preferences" className="text-lg font-bold">
-            Preferences & sharing
+            {copy("Preferences & sharing")}
           </h2>
           <button
             className="grid size-11 place-items-center rounded-xl hover:bg-gray-100"
-            aria-label="Close preferences"
+            aria-label={copy("Close preferences")}
             onClick={() => {
               if (dialog.current?.close) dialog.current.close?.();
               else {
@@ -236,7 +240,8 @@ export default function DeviceMenu() {
           aria-pressed={dark}
           onClick={() => change("dark", !dark)}
         >
-          {dark ? <Sun size={18} /> : <Moon size={18} />}Dark mode
+          {dark ? <Sun size={18} /> : <Moon size={18} />}
+          {copy("Dark mode")}
           <Switch active={dark} />
         </button>
         <button
@@ -245,13 +250,14 @@ export default function DeviceMenu() {
           onClick={() => change("tv", !tv)}
         >
           <Tv size={18} />
-          TV remote navigation
+          {copy("TV remote navigation")}
           <Switch active={tv} />
         </button>
         {tv && (
           <p className="px-3 pb-2 text-xs text-gray-600">
-            Move with arrows, select with OK or Enter. Press T to toggle TV
-            mode.
+            {copy(
+              "Move with arrows, select with OK or Enter. Press T to toggle TV mode.",
+            )}
           </p>
         )}
         <button
@@ -260,11 +266,11 @@ export default function DeviceMenu() {
           onClick={() => change("awake", !awake)}
         >
           <Monitor size={18} />
-          Keep screen awake
+          {copy("Keep screen awake")}
           <Switch active={awake} />
         </button>
         <p aria-live="polite" className="px-3 pb-3 text-xs text-gray-600">
-          {wakeStatus}
+          {copy(wakeStatus)}
         </p>
         <div className="border-y border-gray-200 py-2">
           {isTest && (
@@ -277,7 +283,9 @@ export default function DeviceMenu() {
                 size={18}
                 fill={favorites.includes(path) ? "currentColor" : "none"}
               />
-              {favorites.includes(path) ? "Remove favorite" : "Add favorite"}
+              {favorites.includes(path)
+                ? copy("Remove favorite")
+                : copy("Add favorite")}
             </button>
           )}
           <a
@@ -285,7 +293,8 @@ export default function DeviceMenu() {
             href={`/${locale}?library=favorites#all-screen-tests`}
           >
             <Star size={18} />
-            Favorites ({favorites.length})
+            {copy("Favorites (")}
+            {favorites.length})
           </a>
           <div className="flex items-center">
             <a
@@ -293,26 +302,28 @@ export default function DeviceMenu() {
               href={`/${locale}?library=recent#all-screen-tests`}
             >
               <History size={18} />
-              Recent tests ({recent.length})
+              {copy("Recent tests (")}
+              {recent.length})
             </a>
             {recent.length > 0 && (
               <button className="p-3 text-sm text-blue-700" onClick={clear}>
-                Clear
+                {copy("Clear")}
               </button>
             )}
           </div>
           <a className={row} href={`/${locale}/monitor-inspection/summary`}>
-            Reports & comparisons →
+            {copy("Reports & comparisons →")}
           </a>
           <button className={row} aria-expanded={qr} onClick={() => setQr(!qr)}>
             <Smartphone size={18} />
-            Open this page on a phone
+            {copy("Open this page on a phone")}
           </button>
           {qr && (
             <div className="space-y-3 p-3 text-sm">
               <p>
-                Scan to open this page. Your notes, history and current inputs
-                stay on this device.
+                {copy(
+                  "Scan to open this page. Your notes, history and current inputs stay on this device.",
+                )}
               </p>
               {valid && (
                 <QRCodeSVG
@@ -325,12 +336,13 @@ export default function DeviceMenu() {
               <p className="break-all font-mono text-xs">{origin + current}</p>
               {isLocal && (
                 <p className="text-amber-700">
-                  This address only works on this computer. Enter a
-                  phone-accessible preview address below before scanning.
+                  {copy(
+                    "This address only works on this computer. Enter a phone-accessible preview address below before scanning.",
+                  )}
                 </p>
               )}
               <label className="block text-xs">
-                Site address
+                {copy("Site address")}
                 <input
                   className="mt-1 w-full rounded-lg border p-2 text-base"
                   type="url"
@@ -340,14 +352,16 @@ export default function DeviceMenu() {
                   }
                 />
               </label>
-              {!valid && <p>Enter a full site address without a page path.</p>}
+              {!valid && (
+                <p>{copy("Enter a full site address without a page path.")}</p>
+              )}
             </div>
           )}
         </div>
         {open && (
           <div className="pt-2">
             {installed ? (
-              <p className="p-3 text-sm">Installed</p>
+              <p className="p-3 text-sm">{copy("Installed")}</p>
             ) : install ? (
               <button
                 className={row}
@@ -358,12 +372,13 @@ export default function DeviceMenu() {
                 }}
               >
                 <Download size={18} />
-                Install Screen Tester
+                {copy("Install Screen Tester")}
               </button>
             ) : (
               <p className="p-3 text-xs text-gray-600">
-                To install, choose Install app or Add to Home Screen in your
-                browser menu if available.
+                {copy(
+                  "To install, choose Install app or Add to Home Screen in your browser menu if available.",
+                )}
               </p>
             )}
             {offline === "ready" ? (
@@ -375,8 +390,8 @@ export default function DeviceMenu() {
                 >
                   <Download size={18} />
                   {saved.includes(current)
-                    ? "Refresh offline copy"
-                    : "Save page offline"}
+                    ? copy("Refresh offline copy")
+                    : copy("Save page offline")}
                 </button>
                 <p role="status" className="px-3 pb-2 text-xs text-gray-600">
                   {status ||
@@ -384,7 +399,8 @@ export default function DeviceMenu() {
                 </p>
                 <details className="p-3 text-sm">
                   <summary className="cursor-pointer">
-                    Cached pages ({saved.length})
+                    {copy("Cached pages (")}
+                    {saved.length})
                   </summary>
                   {saved.map((url) => (
                     <a
@@ -400,8 +416,10 @@ export default function DeviceMenu() {
             ) : (
               <p className="px-3 text-xs text-gray-600">
                 {offline
-                  ? "Offline saving needs a production build on HTTPS or localhost."
-                  : "Preparing offline support…"}
+                  ? copy(
+                      "Offline saving needs a production build on HTTPS or localhost.",
+                    )
+                  : copy("Preparing offline support…")}
               </p>
             )}
           </div>

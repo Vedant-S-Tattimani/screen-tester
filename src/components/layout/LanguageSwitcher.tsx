@@ -1,7 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { usePathname, useRouter } from "@/i18n/routing";
+import { usePathname, routing } from "@/i18n/routing";
 import { useState, useRef, useEffect } from "react";
 import { ChevronDown } from "lucide-react";
 
@@ -18,12 +18,12 @@ function setLanguagePreference(nextLocale: string) {
 export function LanguageSwitcher({ dropUp = false }: LanguageSwitcherProps = {}) {
   const t = useTranslations("LanguageSwitcher");
   const locale = useLocale();
-  const router = useRouter();
+
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  const locales = ["en", "hi", "es", "fr", "de", "pt", "ja", "ko"] as const;
+  const locales = routing.locales;
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -39,7 +39,7 @@ export function LanguageSwitcher({ dropUp = false }: LanguageSwitcherProps = {})
     setLanguagePreference(nextLocale);
     const search = typeof window !== "undefined" ? window.location.search : "";
     const hash = typeof window !== "undefined" ? window.location.hash : "";
-    router.replace(`${pathname}${search}${hash}`, { locale: nextLocale });
+    window.location.assign(`/${nextLocale}${pathname === "/" ? "" : pathname}${search}${hash}`);
     setIsOpen(false);
   };
 
@@ -70,7 +70,7 @@ export function LanguageSwitcher({ dropUp = false }: LanguageSwitcherProps = {})
                       : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
                   }`}
                 >
-                  <span>{t(l as "en" | "hi" | "es" | "fr" | "de" | "pt" | "ja" | "ko")}</span>
+                  <span>{t(l)}</span>
                   <span className="uppercase text-[10px] font-mono text-gray-500">{l}</span>
                 </button>
               </li>

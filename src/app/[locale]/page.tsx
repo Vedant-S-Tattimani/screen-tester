@@ -1,4 +1,5 @@
-import { labTools } from "@/data/lab";
+import {getMessages} from "next-intl/server"
+import {localTools} from "@/lib/studioText"
 import { testPath } from "@/data/testPath";
 import Image from "next/image";
 import { Link } from "@/i18n/routing";
@@ -30,6 +31,7 @@ export default async function Home({
   const { locale } = await params;
   setRequestLocale(locale);
 
+  const localized=localTools(await getMessages({locale}));
   const t = await getTranslations({ locale, namespace: "Home" });
   const tLib = await getTranslations({ locale, namespace: "TestLibrary" });
   const tTests = await getTranslations({ locale, namespace: "Tests" });
@@ -330,7 +332,7 @@ export default async function Home({
       id: "lab",
       title: t("allTestsCategories.lab"),
       tests: [
-        ...labTools.map(tool => ({...tool, category:"lab"}))
+        ...localized.map(tool => ({...tool, category:"lab"}))
       ]
     }
   ];

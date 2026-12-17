@@ -1,6 +1,7 @@
 "use client";
 
-import { labTools } from "@/data/lab";
+import {localTools} from "@/lib/studioText";
+import {useMessages} from "next-intl";
 import { testPath } from "@/data/testPath";
 import { useState, useRef, useEffect, useMemo } from "react";
 import { useRouter } from "@/i18n/routing";
@@ -33,6 +34,7 @@ export function SearchInput({
 }: SearchInputProps = {}) {
   const router = useRouter();
   const locale = useLocale();
+  const messages=useMessages();
   const tHeader = useTranslations("Header");
   const tTestPages = useTranslations("TestPages");
   const tInspection = useTranslations("Inspection.workflowUi");
@@ -189,11 +191,11 @@ export function SearchInput({
         href: tl.href
       }));
 
-    const labMatches = labTools.filter(tool =>
+    const labMatches = localTools(messages).filter(tool =>
       [tool.id,tool.title,tool.description].some(value => value.toLowerCase().includes(q))
     ).slice(0, 4).map(tool => ({...tool, type:"test" as const, subtitle:"TOOL"}))
     return [...matchedTests, ...labMatches, ...matchedTools, ...matchedWorkflows, ...matchedGuides, ...matchedResources];
-  }, [query, locale, tTestPages, tInspection, tHeader, tTools]);
+  }, [query, messages, locale, tTestPages, tInspection, tHeader, tTools]);
 
   const navigateOrOpen = (item: SearchResultItem) => {
     const isTestOrTool = item.type === "test" || item.href.startsWith("/tests/") || item.href.startsWith("/tools/");

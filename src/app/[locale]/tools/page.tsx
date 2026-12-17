@@ -1,3 +1,5 @@
+import {getMessages} from "next-intl/server"
+import {localTools,copyFor} from "@/lib/studioText"
 import { labTools } from "@/data/lab";
 import { Metadata } from "next";
 import { setRequestLocale, getTranslations } from "next-intl/server";
@@ -190,6 +192,7 @@ export default async function ToolsPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const localized=localTools(await getMessages({locale}));
 
   const t = await getTranslations({ locale, namespace: "Tools" });
 
@@ -214,7 +217,7 @@ export default async function ToolsPage({
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {TOOLS_CONFIG.map((tool) => {
             const Icon = tool.icon;
-            const lab = labTools.find(item => item.id === tool.id)
+            const lab = localized.find(item => item.id === tool.id)
             const title = lab ? lab.title : t.has(`items.${tool.key}.title`) ? t(`items.${tool.key}.title`) : tool.key;
             const description = lab ? lab.description : t.has(`items.${tool.key}.description`) ? t(`items.${tool.key}.description`) : "";
             const badge = t.has(`items.${tool.key}.badge`) ? t(`items.${tool.key}.badge`) : "TOOL";

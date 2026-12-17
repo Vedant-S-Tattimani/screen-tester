@@ -73,5 +73,5 @@ export default function middleware(request: NextRequest) {
 
 export const config = {
   // Match only internationalized pathnames and non-asset routes
-  matcher: ['/', '/(hi|es|fr|de|pt|ja|ko|en)/:path*', '/((?!_next|_vercel|.*\\..*).*)']
+  matcher: ['/', '/(hi|es|fr|de|pt|ja|ko|it|nl|pl|en)/:path*', '/((?!_next|_vercel|.*\\..*).*)']
 };

@@ -1,4 +1,5 @@
 "use client";
+import { useCopy } from "@/lib/studioCopy";
 import { useEffect, useRef, useState } from "react";
 import { Maximize, Minimize } from "lucide-react";
 
@@ -6,6 +7,8 @@ const action =
   "rounded-xl bg-blue-700 px-4 py-3 text-sm font-semibold text-white";
 
 function TestArea({ children }: { children: React.ReactNode }) {
+  const copy = useCopy();
+
   const [large, setLarge] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -49,7 +52,7 @@ function TestArea({ children }: { children: React.ReactNode }) {
           onClick={toggle}
         >
           {large ? <Minimize size={16} /> : <Maximize size={16} />}
-          {large ? "Exit" : "Fullscreen"}
+          {large ? copy("Exit") : copy("Fullscreen")}
         </button>
       </div>
       {children}
@@ -58,6 +61,8 @@ function TestArea({ children }: { children: React.ReactNode }) {
 }
 
 export function FrameSkipping() {
+  const copy = useCopy();
+
   const [running, set] = useState(false);
   const [rate, show] = useState(0);
   const cells = useRef<HTMLDivElement>(null);
@@ -94,17 +99,16 @@ export function FrameSkipping() {
   return (
     <>
       <p className="mb-4 text-sm">
-        Start the moving light, then photograph the grid with a slow shutter,
-        around 1/10 second. Look for gaps in the sequence, reading left to right
-        and wrapping to the next row. A camera or browser can introduce gaps
-        too. Avoid this test if sensitive to moving lights.
+        {copy(
+          "Start the moving light, then photograph the grid with a slow shutter, around 1/10 second. Look for gaps in the sequence, reading left to right and wrapping to the next row. A camera or browser can introduce gaps too. Avoid this test if sensitive to moving lights.",
+        )}
       </p>
       <TestArea>
         <div className="grid min-h-40 flex-1 place-items-center rounded-xl bg-black p-3">
           <div
             ref={cells}
             className="grid w-full max-w-5xl grid-cols-12 gap-1"
-            aria-label="72 positions, one per animation frame"
+            aria-label={copy("72 positions, one per animation frame")}
           >
             {Array.from({ length: 72 }, (_, i) => (
               <div key={i} className="aspect-square bg-neutral-900" />
@@ -119,10 +123,10 @@ export function FrameSkipping() {
               set(!running);
             }}
           >
-            {running ? "Stop" : "Start pattern"}
+            {running ? copy("Stop") : copy("Start pattern")}
           </button>
           <span className="font-mono text-sm">
-            {rate || "—"} browser frames/s
+            {rate || "—"} {copy("browser frames/s")}
           </span>
         </div>
       </TestArea>
@@ -147,7 +151,7 @@ function draw(
   const tile = document.createElement("canvas");
   tile.width = tile.height = 2 * step;
   const brush = tile.getContext("2d")!;
-  const stripes=(a: string, b: string, top: number, height: number) => {
+  const stripes = (a: string, b: string, top: number, height: number) => {
     brush.fillStyle = a;
     brush.fillRect(0, 0, 2 * step, 2 * step);
     brush.fillStyle = b;
@@ -159,7 +163,7 @@ function draw(
     }
     ctx.fillStyle = ctx.createPattern(tile, "repeat")!;
     ctx.fillRect(0, top, w, height);
-  }
+  };
   if (mode === "line-pairs") {
     stripes("#111", "#eee", 0, h);
     return;
@@ -191,6 +195,8 @@ function draw(
 }
 
 export function FineDetail({ mode }: { mode: string }) {
+  const copy = useCopy();
+
   const [step, setStep] = useState(1);
   const [axis, setAxis] = useState("Vertical");
   const ref = useRef<HTMLCanvasElement>(null);
@@ -210,20 +216,22 @@ export function FineDetail({ mode }: { mode: string }) {
   return (
     <>
       <p className="mb-4 text-sm">
-        Use native resolution and 100% zoom.{" "}
+        {copy("Use native resolution and 100% zoom.")}{" "}
         {mode === "line-pairs"
-          ? "Look for uneven spacing or bands in the repeated pattern."
-          : "Compare the colored text and lines above with the grayscale reference below. Smearing limited to the colors can indicate chroma loss. This visual check cannot identify the connection format."}
+          ? copy("Look for uneven spacing or bands in the repeated pattern.")
+          : copy(
+              "Compare the colored text and lines above with the grayscale reference below. Smearing limited to the colors can indicate chroma loss. This visual check cannot identify the connection format.",
+            )}
       </p>
       <TestArea>
         <canvas
           ref={ref}
           className="h-80 min-h-0 w-full flex-1 [image-rendering:pixelated]"
-          aria-label="Fine line reference"
+          aria-label={copy("Fine line reference")}
         />
         <div className="mt-4 flex flex-wrap gap-3">
           <label>
-            Direction
+            {copy("Direction")}
             <select
               className="ml-2 rounded-lg border bg-white p-2"
               value={axis}
@@ -235,7 +243,7 @@ export function FineDetail({ mode }: { mode: string }) {
             </select>
           </label>
           <label>
-            Line width
+            {copy("Line width")}
             <select
               className="ml-2 rounded-lg border bg-white p-2"
               value={step}
@@ -243,7 +251,8 @@ export function FineDetail({ mode }: { mode: string }) {
             >
               {[1, 2, 3, 4].map((n) => (
                 <option key={n} value={n}>
-                  {n} px
+                  {n}
+                  {copy("px")}
                 </option>
               ))}
             </select>
@@ -255,6 +264,8 @@ export function FineDetail({ mode }: { mode: string }) {
 }
 
 export function ReadingMotion() {
+  const copy = useCopy();
+
   const [speed, setSpeed] = useState(100);
   const [running, setRunning] = useState(false);
   const [reverse, setReverse] = useState(false);
@@ -279,8 +290,9 @@ export function ReadingMotion() {
   return (
     <>
       <p className="mb-3 text-sm">
-        Scroll the sample at different speeds. Pause to compare letter edges,
-        then invert the colors to check for dark trails.
+        {copy(
+          "Scroll the sample at different speeds. Pause to compare letter edges, then invert the colors to check for dark trails.",
+        )}
       </p>
       <div
         data-pattern=""
@@ -295,7 +307,9 @@ export function ReadingMotion() {
                   style={{ fontSize: size }}
                   className="px-4 py-2 leading-relaxed"
                 >
-                  The quick brown fox jumps over the lazy dog. 0123456789
+                  {copy(
+                    "The quick brown fox jumps over the lazy dog. 0123456789",
+                  )}
                 </p>
               ))}
             </div>
@@ -303,7 +317,9 @@ export function ReadingMotion() {
         </div>
       </div>
       <label className="my-4 block text-sm">
-        Speed · {speed} CSS pixels/s
+        {copy("Speed ·")}
+        {speed}
+        {copy("CSS pixels/s")}
         <input
           type="range"
           className="block w-full"
@@ -316,13 +332,13 @@ export function ReadingMotion() {
       </label>
       <div className="flex flex-wrap gap-3">
         <button className={action} onClick={() => setRunning(!running)}>
-          {running ? "Pause" : "Start scrolling"}
+          {running ? copy("Pause") : copy("Start scrolling")}
         </button>
         <button
           className="rounded-xl border px-3"
           onClick={() => setReverse(!reverse)}
         >
-          Invert colors
+          {copy("Invert colors")}
         </button>
       </div>
     </>

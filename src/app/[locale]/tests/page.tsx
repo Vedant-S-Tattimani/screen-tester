@@ -1,4 +1,5 @@
-import {labTools} from "@/data/lab";
+import {getMessages} from "next-intl/server"
+import {localTools} from "@/lib/studioText"
 import { testPath } from "@/data/testPath";
 import { getTranslations } from "next-intl/server";
 import { setRequestLocale } from "next-intl/server";
@@ -85,7 +86,7 @@ export default async function TestsPage({ params }: { params: Promise<{ locale: 
     mapTestsToI18n("capabilities", "categories.displayCapabilities"),
     mapTestsToI18n("advanced", "categories.advancedDisplay"),
     mapTestsToI18n("deviceInput", "categories.deviceInput"),
-    {id:"lab", title:tHome("allTestsCategories.lab"),tests:labTools}
+    {id:"lab", title:tHome("allTestsCategories.lab"),tests:localTools(await getMessages({locale}))}
   ];
 
   return (

@@ -189,7 +189,25 @@ export const instruments = [
   ],
 ].map(([id, title, description]) => ({ id, title, description }));
 
-export const labTools = [...instruments, ...calculators].map(
+export const studio = [
+ ["sync-displays","Synchronized displays","Open a second window, move it to another display and change both patterns together."],
+ ["rgb-isolation","RGB channel isolation","Adjust red, green and blue separately to inspect individual channels."],
+ ["dirty-screen","Dirty screen effect","Follow the moving markers and look for stationary patches on gray."],
+ ["black-crush","Black crush","Look for the first gray step you can distinguish from black."],
+ ["white-clipping","White clipping","Find light shades that disappear into the white background."],
+ ["oled-usage","OLED usage log","Record display hours and review your inspection history. This does not measure panel wear."],
+ ["warm-up","Monitor warm-up timer","Set a reminder before calibration. Use the warm-up time recommended for your monitor."],
+ ["resolution-preview","Resolution simulator","Preview a virtual pixel grid scaled to fit this display. System resolution stays unchanged."],
+ ["crosshair","Gaming crosshair","Try different sights against bright, dark and mixed backgrounds."],
+ ["projector-grid","Projector alignment","Check corners, focus, straight lines and the center circle in fullscreen."],
+ ["phone-remote","Phone remote","Control solid colors and grids on another screen with a private browser connection."],
+ ["photo-review","Photo defect review","Check a photo of a uniform screen for unusual spots. Save local evidence for a report."],
+ ["playlists","Test playlists","Build a reusable list of tests or repeat unresolved checks from an earlier report."],
+ ["backup","Backup and restore","Transfer local settings, saved inspections, favorites, evidence and playlists between browsers."],
+ ["health-history","Display health history","Compare recorded issues, uncertain results and pixel markers over time."],
+ ["warranty","Warranty report","Print an inspection with your contact details, notes and selected photo evidence."]
+].map(([id,title,description])=>({id,title,description}));
+export const labTools = [...studio,...instruments, ...calculators].map(
   ({ id, title, description }) => ({
     id,
     title,

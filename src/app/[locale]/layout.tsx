@@ -113,6 +113,7 @@ export async function generateMetadata({
   };
 }
 
+import Quick from "@/components/studio/Quick";
 export default async function RootLayout({
   children,
   params
@@ -132,7 +133,7 @@ export default async function RootLayout({
   return (
     <html lang={locale} className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{__html:"try{if((localStorage.getItem('screen-tester:dark')??String(matchMedia('(prefers-color-scheme: dark)').matches))==='true')document.documentElement.dataset.theme='dark'}catch{}"}}/>
+        <script dangerouslySetInnerHTML={{__html:"try{if(localStorage.getItem('screen-tester:dark')==='true')document.documentElement.dataset.theme='dark'}catch{}"}}/>
         <Script
           id="extension-error-handler"
           strategy="beforeInteractive"
@@ -322,6 +323,7 @@ export default async function RootLayout({
             {children}
           </main>
           <Footer />
+          <Quick />
         </NextIntlClientProvider>
       </body>
     </html>

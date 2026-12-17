@@ -1,4 +1,5 @@
 "use client";
+import { useCopy } from "@/lib/studioCopy";
 
 import { useState } from "react";
 import type { CompletedInspection } from "@/lib/inspectionStorage";
@@ -34,6 +35,8 @@ function value(item: CompletedInspection, id: string) {
 }
 
 function Compare({ records }: { records: CompletedInspection[] }) {
+  const copy = useCopy();
+
   const [first, setFirst] = useState(records[0].id);
   const [second, setSecond] = useState(records[1].id);
   const a = records.find((r) => r.id === first) || records[0];
@@ -57,7 +60,8 @@ function Compare({ records }: { records: CompletedInspection[] }) {
       <div className="grid gap-3 sm:grid-cols-2">
         {[a, b].map((record, i) => (
           <label key={i} className="min-w-0 text-sm font-semibold">
-            Inspection {i ? "B" : "A"}
+            {copy("Inspection")}
+            {i ? "B" : "A"}
             <select
               className="mt-1 block w-full rounded-lg border bg-white p-3"
               value={record.id}
@@ -74,12 +78,12 @@ function Compare({ records }: { records: CompletedInspection[] }) {
         ))}
       </div>
       {a.id === b.id ? (
-        <p>Pick two different inspections.</p>
+        <p>{copy("Pick two different inspections.")}</p>
       ) : (
         <table className="w-full table-fixed text-left text-sm">
           <thead>
             <tr>
-              <th className="w-[44%] p-2">Result</th>
+              <th className="w-[44%] p-2">{copy("Result")}</th>
               <th>A</th>
               <th>B</th>
             </tr>
@@ -99,7 +103,9 @@ function Compare({ records }: { records: CompletedInspection[] }) {
         </table>
       )}
       <p className="text-xs text-gray-600">
-        Highlighted rows differ. A dash means there was no recorded observation.
+        {copy(
+          "Highlighted rows differ. A dash means there was no recorded observation.",
+        )}
       </p>
     </div>
   );
@@ -112,6 +118,8 @@ export function ReportActions({
   report: InspectionReportData | null;
   records: CompletedInspection[];
 }) {
+  const copy = useCopy();
+
   const [compare, setCompare] = useState(false);
   const [preview, setPreview] = useState(false);
   const [notice, setNotice] = useState("");
@@ -128,8 +136,8 @@ export function ReportActions({
     } catch (e) {
       setNotice(
         e instanceof Error && e.name === "AbortError"
-          ? "Sharing cancelled."
-          : "Select the text below to copy it manually.",
+          ? copy("Sharing cancelled.")
+          : copy("Select the text below to copy it manually."),
       );
     }
   }
@@ -155,7 +163,7 @@ export function ReportActions({
           onClick={() => setCompare(!compare)}
         >
           <Columns2 size={17} />
-          Compare inspections
+          {copy("Compare inspections")}
         </button>
         {report && (
           <button
@@ -167,7 +175,7 @@ export function ReportActions({
             }}
           >
             <Share2 size={17} />
-            Share summary
+            {copy("Share summary")}
           </button>
         )}
       </div>
@@ -176,18 +184,21 @@ export function ReportActions({
           <Compare records={records} />
         ) : (
           <p className="text-sm">
-            Save or import two reports in History to compare them side by side.
+            {copy(
+              "Save or import two reports in History to compare them side by side.",
+            )}
           </p>
         ))}
       {preview && report && (
         <div className="space-y-3">
           <p className="text-sm">
-            Review before sharing. Notes, monitor profile and device identifiers
-            are excluded.
+            {copy(
+              "Review before sharing. Notes, monitor profile and device identifiers are excluded.",
+            )}
           </p>
           <textarea
             className="h-48 w-full rounded-xl border p-3 text-sm"
-            aria-label="Summary to share"
+            aria-label={copy("Summary to share")}
             readOnly
             value={text}
             onFocus={(event) => event.target.select()}
@@ -197,13 +208,13 @@ export function ReportActions({
               className="rounded-xl bg-blue-700 px-4 py-3 text-sm text-white"
               onClick={share}
             >
-              Share or copy
+              {copy("Share or copy")}
             </button>
             <button
               className="rounded-xl border px-4 py-3 text-sm"
               onClick={download}
             >
-              Download text
+              {copy("Download text")}
             </button>
           </div>
           <p role="status">{notice}</p>

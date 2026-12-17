@@ -421,3 +421,50 @@
     header a span.font-mono {letter-spacing:.06em}
   }
 }
+
+@keyframes panTarget{from{transform:translateX(0)}to{transform:translateX(730%)}}
+:root{--studio-accent:#245ad0}
+.studio{display:flex;flex-direction:column;gap:1rem;overflow-wrap:anywhere;min-width:0}
+.studio:not([data-pattern]) :where(button,a,select,input:not([type=checkbox]),textarea){min-height:44px;max-width:100%;border-radius:.7rem}
+.studio label:not(.choices){display:grid;gap:.35rem;font-size:.9rem;font-weight:600;min-width:0}
+.studio :is(select,textarea,input:not([type=checkbox],[type=range])){width:100%;padding:.5rem;border:1px solid #8292aa;background:var(--background);color:var(--foreground);min-width:0}
+.studio input[type=range]{width:100%}
+.studio :is(input,select){accent-color:var(--studio-accent)}
+.studio input[type=checkbox]{width:22px;height:22px}
+.studio button,.quickDock>button{padding:.65rem .9rem;background:var(--studio-accent);color:white;font-weight:600;font-size:.9rem;cursor:pointer}
+.studio button:hover{filter:brightness(.92)}
+.studio button:disabled{opacity:.55;cursor:default}
+.studio a{display:flex;align-items:center;padding:.65rem;background:var(--muted);font-size:.875rem;font-weight:600;border:1px solid var(--border)}
+.studio a:hover{border-color:var(--studio-accent)}
+.studio .choices{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;min-width:0}
+.studio .choices>*{min-width:0;max-width:100%}
+.studio .choices button:not([aria-pressed=true]){background:var(--background);color:var(--foreground);border:1px solid var(--border)}
+.studio .stageExit{position:absolute;top:.4rem;right:.4rem;background:#111827cc;color:#fff;z-index:2;border:1px solid #ffffff88;font-size:.75rem;opacity:.85}
+.studio .fixed .stageExit{opacity:.25}
+.studio .stageExit:is(:hover,:focus){opacity:1}
+.quickDock{position:fixed;bottom:max(1rem,env(safe-area-inset-bottom));right:max(1rem,env(safe-area-inset-right));z-index:38;display:flex;gap:.5rem;align-items:center;max-width:calc(100vw - 2rem)}
+.quickDock>button{border-radius:50%;display:grid;place-content:center;width:48px;height:48px;box-shadow:0 4px 18px #09234536}
+html:has(dialog[open],#test-viewport[data-fullscreen=true],[data-pattern].fixed,:fullscreen) .quickDock{display:none}
+html:has(.quickPanel[open]){overflow:hidden}
+.quickPanel:not([open]){display:none}
+.quickPanel{margin:auto;width:min(92vw,28rem);max-height:88vh;max-height:88dvh;overflow:auto;overscroll-behavior:contain;background:var(--background);color:var(--foreground);border-radius:1.25rem;padding:clamp(.8rem,4vw,1.4rem);box-shadow:0 16px 64px #0003}
+.quickPanel::backdrop{background:#0f172a99}
+@media screen{
+ html[data-expert=true] :is(.tool-guide,.home-hero p){display:none}
+ html[data-expert=true] [data-instrument]{max-width:72rem;padding-block:2rem}
+ html[data-expert=true] [data-instrument] h1{margin-block:.5rem;font-size:1.5rem}
+ html[data-reduce=true] :not([data-pattern] *,#test-viewport *){animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}
+ html[data-contrast=true] :is(.quickPanel,.studio,.device-menu,main,header,footer) :is(p,label,h1,h2,h3,h4,small,summary):not([data-pattern] *,#test-viewport *){color:var(--foreground)!important}
+ html[data-contrast=true] :is(button,a,select,input):not([data-pattern] *,#test-viewport *){outline:2px solid currentColor;outline-offset:-2px}
+ html[data-contrast=true] a{text-decoration:underline}
+ html[data-contrast=true] :focus-visible{box-shadow:0 0 0 4px #ffbf00!important}
+ html .bg-blue-700:is(a,button):not(#test-viewport *,[data-pattern] *){background-color:var(--studio-accent)}
+}
+@media print{
+ .quickDock,.quickPanel{display:none!important}
+ body:has(#claim) *:not(:has(#claim),#claim,#claim *){display:none!important}
+ body:has(#claim) :is(main,section,div):has(#claim){display:block!important;padding:0!important;border:0!important;max-width:none!important;background:white!important}
+ #claim{color:black!important;background:white!important}
+ #claim figure{break-inside:avoid}
+ #claim img{max-height:12cm;max-width:100%}
+}

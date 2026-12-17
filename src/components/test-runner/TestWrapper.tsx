@@ -5,6 +5,7 @@ import { useState, useEffect, useRef, ReactNode, useCallback } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { Link, useRouter, usePathname } from "@/i18n/routing";
 import { TestContext, Observation } from "./TestContext";
+import {MotionGuard} from "@/components/studio/Quick";
 import { normalizeWorkflowPath } from "@/lib/workflow";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { RelatedTests } from "@/components/layout/RelatedTests";
@@ -706,7 +707,7 @@ export function TestWrapper({ title, description, instructions, children, testId
                 ×
               </button>
             )}
-            {children}
+            {testId && /flicker|strobe|pixel-inversion|stuck-pixel-fixer|temporal-dithering|screen-tearing|vrr-test|motion-|ghosting|burn-in-test|response-time|pursuit/.test(testId) ? <MotionGuard id={testId}>{children}</MotionGuard> : children}
             {/* New container inside viewport for fullscreen overlays (e.g. TestControlBar) */}
             <div id="test-fullscreen-overlay-container" className="pointer-events-none absolute inset-0 z-50"></div>
             {testId && (

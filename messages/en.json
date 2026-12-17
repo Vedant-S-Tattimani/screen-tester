@@ -172,6 +172,9 @@
   "LanguageSwitcher": {
     "label": "Change language",
     "en": "English",
+    "it": "Italiano",
+    "nl": "Nederlands",
+    "pl": "Polski",
     "hi": "हिन्दी (Hindi)",
     "es": "Español (Spanish)",
     "fr": "Français (French)",
@@ -257,7 +260,7 @@
     "allTestsSubtitle": "Choose a category or search across the library.",
     "allTestsSearchPlaceholder": "Search tests and tools",
     "allTestsFilterAll": "All Tests",
-    "allTestsCount": "104 tests",
+    "allTestsCount": "120 tests",
     "allTestsCategories": {
       "lab": "Input tests & calculators",
       "deadPixelsDefects": "Dead Pixels & Panel Defects",

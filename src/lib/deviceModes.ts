@@ -95,10 +95,7 @@ export function useDeviceModes(path: string) {
       try {
         setModes({
           dark:
-            (localStorage.getItem(pref("dark")) ??
-              String(
-                window.matchMedia?.("(prefers-color-scheme: dark)").matches,
-              )) === "true",
+            localStorage.getItem(pref("dark")) === "true",
           tv: localStorage.getItem(pref("tv")) === "true",
           awake: localStorage.getItem(pref("awake")) === "true",
         });

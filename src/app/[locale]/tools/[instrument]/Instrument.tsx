@@ -1,4 +1,5 @@
 "use client";
+import {useCopy} from "@/lib/studioCopy";
 import {FrameSkipping,FineDetail,ReadingMotion} from "@/components/tools/DisplayPatterns";
 
 import { useEffect, useRef, useState } from "react";
@@ -28,6 +29,8 @@ function Results({ values }: { values: Record<string, number> }) {
 }
 
 function Calculator({ tool }: { tool: (typeof calculators)[number] }) {
+ const copy=useCopy();
+
   const defaults = tool.fields.map(([, value]) => String(value));
   const [inputs, set] = useState(defaults);
   const numbers = inputs.map(Number);
@@ -62,19 +65,16 @@ function Calculator({ tool }: { tool: (typeof calculators)[number] }) {
       {valid && Object.values(output).every(Number.isFinite) ? (
         <Results values={output} />
       ) : (
-        <p role="alert" className="mt-4 text-red-700">
-          Enter positive values up to a billion. Use whole pixel and item counts
-          and at most 24 hours per day.
-        </p>
+        <p role="alert" className="mt-4 text-red-700">{copy("Enter positive values up to a billion. Use whole pixel and item counts and at most 24 hours per day.")}</p>
       )}
-      <button className={action} onClick={() => set(defaults)}>
-        Reset values
-      </button>
+      <button className={action} onClick={() => set(defaults)}>{copy("Reset values")}</button>
     </>
   );
 }
 
 function Keyboard() {
+ const copy=useCopy();
+
   const [keys, set] = useState<string[]>([]);
   const [peak, record] = useState(0);
   return (
@@ -91,18 +91,20 @@ function Keyboard() {
       }}
       onKeyUp={(e) => set(keys.filter((k) => k !== (e.code || e.key)))}
     >
-      <p>Click here to focus · Tab to exit</p>
+      <p>{copy("Click here to focus · Tab to exit")}</p>
       <strong className="break-all font-mono text-2xl text-sky-300">
         {keys.join(" + ") || "—"}
       </strong>
       <p>
-        {keys.length} held · Peak {peak}
+        {keys.length} {copy("held · Peak")} {peak}
       </p>
     </div>
   );
 }
 
 function PointerPad({ id }: { id: string }) {
+ const copy=useCopy();
+
   const [counts, set] = useState<Record<string, number>>({});
   const [message, show] = useState("Ready");
   const area = useRef<HTMLDivElement>(null);
@@ -157,9 +159,7 @@ function PointerPad({ id }: { id: string }) {
           set({});
           show("Ready");
         }}
-      >
-        Reset
-      </button>
+      >{copy("Reset")}</button>
     </>
   );
 }
@@ -198,6 +198,8 @@ function luminance(hex: string) {
 }
 
 function Contrast() {
+ const copy=useCopy();
+
   const [colors, set] = useState(["#172554", "#ffffff"]);
   const [a, b] = colors.map(luminance);
   return (
@@ -205,7 +207,7 @@ function Contrast() {
       <div className="flex flex-wrap gap-6">
         {colors.map((color, i) => (
           <label key={i}>
-            {i ? "Background" : "Text"} · {color}
+            {i ? copy("Background") : copy("Text")} · {color}
             <input
               type="color"
               value={color}
@@ -220,11 +222,8 @@ function Contrast() {
       <p
         className="my-5 rounded-xl p-8 text-center text-xl"
         style={{ color: colors[0], background: colors[1] }}
-      >
-        The quick brown fox jumps over the lazy dog.
-      </p>
-      <strong aria-live="polite">
-        Contrast{" "}
+      >{copy("The quick brown fox jumps over the lazy dog.")}</p>
+      <strong aria-live="polite">{copy("Contrast")}{" "}
         {((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)).toFixed(2)} : 1
       </strong>
     </>
@@ -232,6 +231,8 @@ function Contrast() {
 }
 
 function Pacing() {
+ const copy=useCopy();
+
   const [running, start] = useState(false);
   const [samples, set] = useState<number[]>([]);
   useEffect(() => {
@@ -280,17 +281,21 @@ function Pacing() {
           start(true);
         }}
       >
-        {running ? "Recording…" : "Record 120 intervals"}
+        {running ? copy("Recording…") : copy("Record 120 intervals")}
       </button>
     </>
   );
 }
 
+import Studio from "@/components/studio/Studio"
+import {studio} from "@/data/lab"
+import {MotionGuard} from "@/components/studio/Quick"
 export default function Instrument({ id }: { id: string }) {
+  if(studio.some(item=>item.id===id)) return <Studio id={id}/>;
   const calculator = calculators.find((c) => c.id === id);
   if (calculator) return <Calculator tool={calculator} />;
   switch (id) {
-    case "frame-skipping": return <FrameSkipping/>;
+    case "frame-skipping": return <div className="relative min-h-64"><MotionGuard id={id}><FrameSkipping/></MotionGuard></div>;
     case "chroma-subsampling":
     case "line-pairs": return <FineDetail mode={id}/>;
     case "reading-motion": return <ReadingMotion/>;
